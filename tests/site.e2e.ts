@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import data from '../src/content.json' with { type: 'json' };
 import generated from '../src/generated.json' with { type: 'json' };
 
-test('homepage controls, local assets and opt-in reviews', async ({ page }) => {
+test('homepage controls, all services, quick answers and automatic reviews', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', (event) => {
     if (event.type() === 'error') {
@@ -17,14 +17,41 @@ test('homepage controls, local assets and opt-in reviews', async ({ page }) => {
   const hero = page.locator('.hero-shot');
   await expect(hero).toHaveAttribute('src', '/images/finishing.webp');
   await page.getByRole('button', { name: 'Next photo' }).click();
-  await expect(hero).toHaveAttribute('src', '/site/221951_307334.webp');
+  await expect(hero).toHaveAttribute('src', '/site/818970_264843.webp');
   await page.getByRole('button', { name: 'Previous photo' }).click();
   await expect(hero).toHaveAttribute('src', '/images/finishing.webp');
-  await expect(page.locator('iframe')).toHaveCount(0);
-  await page.getByText('Show reviews').click();
+  await expect(page.locator('nav a')).toHaveText(['Home', 'Our Work', 'About']);
+  await expect(page.locator('#services .tile')).toHaveText(data.services.map((s) => s.name));
+  await page.locator('#services').getByRole('link', { name: 'Common questions' }).click();
+  await expect(page.locator('#faq h2')).toBeInViewport();
+  const questions = page.locator('#faq details');
+  await expect(questions).toHaveCount(data.faq.length + data.tips.length);
+  await questions.first().locator('summary').press('Enter');
+  await expect(questions.first().locator('p')).toHaveText(data.faq[0].answer);
+  await page.locator('#reviews iframe').scrollIntoViewIfNeeded();
   await expect(page.frameLocator('iframe').getByText('Reviews')).toBeVisible();
   expect(errors).toEqual([]);
 });
+for (const scale of [1, 2]) {
+  test(`commercial cards use the right cover at ${scale}x`, async ({ browser }) => {
+    const page = await browser.newPage({ deviceScaleFactor: scale });
+    try {
+      await page.goto('/commercial');
+      const project = generated.projects.find((p) => p.slug === 'kawartha-dairy')!;
+      const card = page.locator('a[href="/projects/kawartha-dairy"] img');
+      await card.scrollIntoViewIfNeeded();
+      const url = await card.evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        return new URL(img.currentSrc).pathname;
+      });
+      const folder = scale === 1 ? 'covers/' : '';
+      expect(url).toBe('/gallery/kawartha-dairy/' + folder + project.files[project.cover - 1]);
+    } finally {
+      await page.close();
+    }
+  });
+}
+
 test('gallery supports keyboard navigation, wraparound and focus restoration', async ({ page }) => {
   await page.goto('/projects/kawartha-dairy');
   const links = page.locator('.gallery a');
@@ -46,14 +73,12 @@ test('mobile navigation and service selection', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Toggle navigation' }).click();
-  await page.getByRole('link', { name: 'Services', exact: true }).first().click();
+  await page.locator('nav').getByRole('link', { name: 'About' }).click();
+  await expect(page.locator('nav')).toBeHidden();
+  await expect(page.locator('#about h2')).toBeInViewport();
   await page.getByText('Taping & Finishing', { exact: true }).click();
   await page.getByText('Get a Free Quote', { exact: false }).first().click();
-  if (generated.siteKey) {
-    await expect(page.getByRole('checkbox', { name: 'Taping & Finishing' })).toBeChecked();
-  } else {
-    await expect(page.getByRole('link', { name: /Request a quote by email/ })).toBeVisible();
-  }
+  await expect(page.getByRole('checkbox', { name: 'Taping & Finishing' })).toBeChecked();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 test('all production routes, original redirect and proper missing page', async ({ request }) => {
@@ -87,22 +112,10 @@ test('quote delivery uses a local fallback or handles failure and retry', async 
     return r.fulfill({ status: requests === 1 ? 502 : 202, json: { accepted: requests > 1 } });
   });
   await page.goto('/project-contactform');
-  const submit = page.getByRole('button', { name: /Request a free quote/ });
-  if (!generated.siteKey) {
-    await expect(page.locator('form')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: /Request a quote by email/ })).toHaveAttribute(
-      'href',
-      'mailto:joe@ccdrywallottawa.com?subject=Quote%20request',
-    );
-    await page.goto('/worker-splashpage');
-    await expect(page.getByRole('link', { name: /Email a trade inquiry/ })).toHaveAttribute(
-      'href',
-      'mailto:joe@ccdrywallottawa.com?subject=Trade%20inquiry',
-    );
-    expect(requests).toBe(0);
-    return;
-  }
-  await expect(page.locator('input[type=file]')).toHaveCount(generated.attachments ? 1 : 0);
+  const submit = page.locator('form button[type=submit]');
+  await expect(page.locator('input[type=file]')).toHaveCount(
+    generated.attachments && generated.siteKey ? 1 : 0,
+  );
   await page.locator('input[name=name]').fill('Test visitor');
   await page.locator('input[name=email]').fill('test@example.test');
   await page.locator('input[name=phone]').fill('6135550123');
@@ -113,6 +126,25 @@ test('quote delivery uses a local fallback or handles failure and retry', async 
   await page.locator('textarea').fill('Kitchen drywall');
   await page.locator('[name=consent]').check();
   await submit.click();
+  if (!generated.siteKey) {
+    const message = page.getByRole('textbox', { name: 'Email message' });
+    await expect(message).toHaveValue(/Kitchen drywall/);
+    await expect(message).toHaveValue(/Project location: Ottawa/);
+    await expect(message).toHaveValue(/Email: test@example.test/);
+    await expect(page.getByRole('link', { name: 'Open email app' })).toHaveAttribute(
+      'href',
+      'mailto:joe@ccdrywallottawa.com?subject=Quote%20request',
+    );
+    await page.locator('textarea[name=message]').fill('Updated details');
+    await expect(message).toHaveCount(0);
+    await submit.click();
+    await expect(message).toHaveValue(/Updated details/);
+    await page.goto('/worker-splashpage');
+    await expect(page.locator('input[name=experience]')).toBeVisible();
+    await expect(page.locator('input[name=location]')).toHaveCount(0);
+    expect(requests).toBe(0);
+    return;
+  }
   await expect(page.locator('[role=alert]')).toContainText('couldn’t confirm delivery');
   await expect(page.locator('textarea')).toHaveValue('Kitchen drywall');
   await submit.click();

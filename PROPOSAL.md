@@ -17,8 +17,8 @@ The first screen pairs the existing slogan with a drywall finishing scene. A vis
 ## Delivery scope
 
 - Build dedicated pages for seven services and 16 project galleries. Publish the imported photos locally with small previews and keyboard, touch and full-size viewing.
-- Keep the existing Google reviews feed available on demand and link directly to the business on Google Maps. Third-party availability stays outside C&C’s control.
-- Use phone and email links on Pages Free. If the business later enables server-side forms, send inquiries to the configured company inbox with a reply address for the visitor. The visitor sees a confirmation after the email service accepts the request. An optional attachment is available through a private seven-day link.
+- Load the existing Google reviews feed automatically as visitors approach it and link directly to the business on Google Maps. Third-party availability stays outside C&C’s control.
+- On Pages Free, offer phone links and let visitors prepare their inquiry in the form and send it from their own email app. If the business later enables server-side forms, send inquiries to the configured company inbox with a reply address for the visitor. The visitor sees a confirmation after the email service accepts the request. An optional attachment is available through a private seven-day link.
 - Preserve the 17 original sitemap destinations through 16 matching pages and a permanent redirect from the duplicate homepage. Include crawlable links, a photo sitemap, canonical metadata and descriptive content for local searches.
 - Give trusted contributors access to [the separate media repository](https://github.com/ricardosaracino/cc-drywall-media). Adding approved photos to an existing project folder updates its gallery on the next build. An optional Cloudflare deploy hook can start the build after a media change. Google Photos remains a record of the initial source.
 

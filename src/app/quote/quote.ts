@@ -15,7 +15,7 @@ import { ActivatedRoute } from '@angular/router';
 import { finalize } from 'rxjs';
 import { services } from '../../content.json';
 import { attachments, siteKey } from '../../generated.json';
-import { allowedFiles, categories, trades, validFile } from '../../inquiry';
+import { allowedFiles, categories, inquiryText, trades, validFile } from '../../inquiry';
 import { Page } from '../page-seo';
 import { Intro } from '../shared/intro';
 import { QuoteApi } from './quote-api';
@@ -48,7 +48,9 @@ export class Quote {
   readonly services = trades;
   readonly accept = allowedFiles.join(',');
   readonly configured = !!siteKey;
-  readonly attachments = attachments;
+  readonly attachments = this.configured && attachments;
+  readonly draft = signal('');
+  readonly copied = signal(false);
   readonly pending = signal(false);
   readonly success = signal(false);
   readonly error = signal('');
@@ -86,9 +88,25 @@ export class Quote {
       });
     });
   }
+  clearDraft() {
+    this.draft.set('');
+    this.copied.set(false);
+    this.error.set('');
+  }
+  async copyMessage(message: HTMLTextAreaElement) {
+    try {
+      await navigator.clipboard.writeText(message.value);
+      this.copied.set(true);
+      this.error.set('');
+    } catch {
+      message.focus();
+      message.select();
+      this.error.set('Use Copy on the selected text, then paste it into your email.');
+    }
+  }
   submit(event: SubmitEvent, form: HTMLFormElement) {
     event.preventDefault();
-    if (this.pending() || !this.configured) {
+    if (this.pending()) {
       return;
     }
     const data = new FormData(form);
@@ -100,6 +118,11 @@ export class Quote {
     }
     if (file instanceof File && file.name && !validFile(file)) {
       this.error.set('Choose a JPEG, PNG, WebP or PDF up to 20 MB.');
+      return;
+    }
+    if (!this.configured) {
+      this.error.set('');
+      this.draft.set(inquiryText(data, this.worker()));
       return;
     }
     if (!data.get('cf-turnstile-response')) {

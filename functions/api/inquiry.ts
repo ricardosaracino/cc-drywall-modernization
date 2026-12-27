@@ -1,7 +1,7 @@
 import {
   categories,
-  fieldLabels,
-  InquiryField,
+  inquiryFields,
+  inquiryText,
   maxFileSize,
   trades,
   validFile,
@@ -42,17 +42,7 @@ export function parse(form: FormData): Payload | null {
   ) {
     return null;
   }
-  const fields: InquiryField[] = [
-    'name',
-    'company',
-    'email',
-    'phone',
-    'category',
-    ...((worker ? ['experience', 'crew', 'pay'] : ['location', 'timeline']) as InquiryField[]),
-    'message',
-  ];
-  const lines = ['Services: ' + services.join(', ')];
-  for (const field of fields) {
+  for (const field of inquiryFields(worker)) {
     const s = value(field);
     const max =
       field === 'message'
@@ -69,9 +59,6 @@ export function parse(form: FormData): Payload | null {
     ) {
       return null;
     }
-    if (s) {
-      lines.push(fieldLabels[field] + ': ' + s);
-    }
   }
   const raw = form.get('attachment');
   if (form.getAll('attachment').length > 1 || typeof raw === 'string') {
@@ -81,7 +68,7 @@ export function parse(form: FormData): Payload | null {
   if (file && !validFile(file)) {
     return null;
   }
-  return { email, text: lines.join('\n'), worker, token, file };
+  return { email, text: inquiryText(form, worker), worker, token, file };
 }
 async function extension(file: File) {
   const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());

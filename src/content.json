@@ -214,6 +214,45 @@
       "legacy": ["500953_36536", "365998_250241"]
     }
   ],
+  "tips": [
+    {
+      "title": "Photograph the whole room",
+      "question": "What photos and measurements should I send?",
+      "answer": "Stand in a doorway so we can see the walls, ceiling and access route together. Add a close-up of any damage with a ruler beside it. Include room dimensions and the ceiling height."
+    },
+    {
+      "title": "Decide where the work should stop",
+      "question": "Can you prime and paint the room too?",
+      "answer": "Some homeowners have a painter lined up. Others want the room finished in one visit from the same team. Tell us if you need board only, a sanded surface, primer or the final paint coat."
+    },
+    {
+      "title": "Plan the handoff",
+      "question": "What should I do before the crew arrives?",
+      "answer": "Before the walls close, confirm that electrical, plumbing and insulation work is complete and any required inspections are finished. Arrange access for full sheets and clear fragile items from the path."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long will my drywall project take?",
+      "answer": "We include a schedule in your quote. The number of rooms, the amount of finishing and drying time between coats all affect when the space is ready to paint."
+    },
+    {
+      "question": "Can I supply my own materials?",
+      "answer": "We normally arrange delivery of the board and other materials. If you already have supplies, tell us before we price the work so we can adjust the estimate."
+    },
+    {
+      "question": "How do you protect the rest of my home?",
+      "answer": "We plan a route for materials, protect floors and use dust barriers where needed. We sweep the work area and bag debris. We’ll agree on waste removal before work starts."
+    },
+    {
+      "question": "What happens if the plans change?",
+      "answer": "Tell us what you would like to add or remove. Changes to the agreed scope are documented in a change order so you can review the effect on price and timing."
+    },
+    {
+      "question": "Can I get an estimate before I have a start date?",
+      "answer": "Yes. Send the plans and your best estimate of timing. Once the work order is in place, give us at least a week’s notice to prepare for your job."
+    }
+  ],
   "pages": [
     {
       "slug": "",

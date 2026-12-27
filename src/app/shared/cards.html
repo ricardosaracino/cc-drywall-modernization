@@ -12,8 +12,8 @@
 @for (p of projects(); track p.slug) {
   <a class="tile" [href]="'/projects/' + p.slug"
     ><img
-      [src]="photo(p, p.cover - 1, true)"
-      [srcset]="photo(p, p.cover - 1, true) + ' 1x, ' + photo(p, p.cover - 1) + ' 2x'"
+      [src]="photo(p, p.cover - 1, 'covers')"
+      [srcset]="photo(p, p.cover - 1) + ' 2x'"
       alt=""
       loading="lazy"
       width="760"

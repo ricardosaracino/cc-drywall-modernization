@@ -6,7 +6,7 @@
     /></a>
     <nav #menu id="menu" [class.open]="open()" aria-label="Main">
       @for (link of links; track link[1]) {
-        <a [href]="link[1]">{{ link[0] }}</a>
+        <a [href]="link[1]" (click)="open.set(false)">{{ link[0] }}</a>
       }
     </nav>
     <div class="flex items-center gap-5">
@@ -50,8 +50,9 @@
         ><a href="mailto:josef@ccdrywallottawa.com">josef&#64;ccdrywallottawa.com</a>
       </div>
       <div>
-        <strong>Plan your project</strong><a href="/project-contactform">Get a free quote ↗</a
-        ><a href="/homeowner-tips">Homeowner tips</a><a href="/faq-about">Common questions</a>
+        <strong>Plan your project</strong
+        ><a href="/project-contactform">Contact us for a free quote ↗</a
+        ><a href="/homeowner-tips">Homeowner tips</a><a href="/#faq">Common questions</a>
       </div>
       <div>
         <strong>C&amp;C Drywall</strong><a href="/about-us">About us</a

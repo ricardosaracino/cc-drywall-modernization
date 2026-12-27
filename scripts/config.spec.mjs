@@ -71,6 +71,38 @@ test('new uploads become clean WebP files with thumbnails and no location metada
   const full = await sharp(dest).metadata();
   const small = await sharp(thumb).metadata();
   assert.deepEqual([full.format, full.width, full.height], ['webp', 800, 1600]);
-  assert.deepEqual([small.format, small.width, small.height], ['webp', 210, 420]);
+  assert.deepEqual([small.format, small.width, small.height], ['webp', 800, 600]);
   assert(!full.exif && !small.exif);
+});
+
+test('wide project photos supply the full card and album crops without changing the original', async (t) => {
+  const folder = temporaryAlbum(t);
+  const src = join(folder, 'wide.webp');
+  const dest = join(folder, 'full.webp');
+  const thumb = join(folder, 'thumb.webp');
+  const cover = join(folder, 'cover.webp');
+  await sharp({ create: { width: 1440, height: 666, channels: 3, background: 'white' } })
+    .webp()
+    .toFile(src);
+  await renderPhoto(src, dest, thumb, cover);
+  assert.deepEqual(readFileSync(dest), readFileSync(src));
+  const card = await sharp(cover).metadata();
+  const tile = await sharp(thumb).metadata();
+  assert.deepEqual([card.width, card.height], [760, 460]);
+  assert.deepEqual([tile.width, tile.height], [800, 600]);
+});
+
+test('small uploads are never enlarged to meet preview sizes', async (t) => {
+  const folder = temporaryAlbum(t);
+  const src = join(folder, 'small.png');
+  const thumb = join(folder, 'thumb.webp');
+  const cover = join(folder, 'cover.webp');
+  await sharp({ create: { width: 400, height: 300, channels: 3, background: 'white' } })
+    .png()
+    .toFile(src);
+  await renderPhoto(src, join(folder, 'full.webp'), thumb, cover);
+  for (const path of [thumb, cover]) {
+    const { width, height } = await sharp(path).metadata();
+    assert(width <= 400 && height <= 300);
+  }
 });

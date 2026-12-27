@@ -6,8 +6,11 @@ import { projects } from '../generated.json';
 export type Page = (typeof pages)[number];
 export type Project = (typeof projects)[number];
 export type Service = (typeof services)[number];
-export const photo = (project: Project, index: number, thumbnail = false) =>
-  '/gallery/' + project.slug + '/' + (thumbnail ? 'thumbs/' : '') + project.files[index];
+export function photo(project: Project, index: number, variant?: 'covers' | 'thumbs') {
+  const folder = '/gallery/' + project.slug + '/' + (variant ? variant + '/' : '');
+  // Bypass cached 480px previews while retaining the original photo URLs.
+  return folder + project.files[index] + (variant === 'thumbs' ? '?v=2' : '');
+}
 export const socials = [
   'https://www.instagram.com/ccdrywallottawa/',
   'https://www.facebook.com/ccdrywallottawa',

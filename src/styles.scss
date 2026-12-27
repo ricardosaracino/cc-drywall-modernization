@@ -197,6 +197,20 @@ h3 {
   gap: var(--gap);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+@media (width > 900px) {
+  .tiles.services {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    .tile {
+      grid-column: span 3;
+    }
+    .tile:nth-child(-n + 3) {
+      grid-column: span 4;
+    }
+    .tile:nth-child(n + 4) .caption {
+      font-size: clamp(1.1rem, 1.55vw, 1.65rem);
+    }
+  }
+}
 .tile {
   position: relative;
   display: block;
@@ -266,15 +280,18 @@ details p {
 }
 details {
   border-bottom: 1px solid var(--line);
-  padding-block: 20px;
 }
 summary {
   cursor: pointer;
+  padding-block: 20px;
   font-size: 1.2rem;
   font-weight: 730;
 }
+summary::marker {
+  color: var(--blue);
+}
 details p {
-  margin-top: 12px;
+  margin-bottom: 20px;
 }
 .circle {
   display: grid;
@@ -351,6 +368,10 @@ body:has(dialog[open]) {
   .tiles {
     grid-template-columns: 1fr 1fr;
   }
+  .services .tile:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 2.5;
+  }
   .bar > div {
     gap: 14px;
   }
@@ -366,6 +387,21 @@ body:has(dialog[open]) {
   }
   .tiles {
     grid-template-columns: 1fr;
+  }
+  .tiles.services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    .tile {
+      aspect-ratio: 1.2;
+    }
+    .tile:first-child {
+      aspect-ratio: 1.9;
+    }
+    .caption {
+      font-size: clamp(1rem, 4.3vw, 1.32rem);
+      padding: 36px 8px 12px;
+      background: linear-gradient(transparent, #000e);
+    }
   }
   .bar > div {
     gap: 7px;

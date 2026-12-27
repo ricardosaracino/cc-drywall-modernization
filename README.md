@@ -2,11 +2,11 @@
 
 Residential and commercial drywall services, a project gallery and two inquiry pages for Ottawa and the surrounding Valley.
 
-The site builds 34 static pages and serves its own images and fonts. Visitors can browse 16 project albums, request a quote, ask about trade work or read Google reviews. The homepage follows the first design concept with C&C’s original logo, blue accents and the company’s “Done right. On time. On budget.” slogan.
+The homepage brings together all seven services, featured projects, company information, Google reviews and common questions. The site builds 34 static pages and serves its own images and fonts. Visitors can browse 16 project albums, request a quote, ask about trade work or read Google reviews. The homepage follows the first design concept with C&C’s original logo, blue accents and the company’s “Done right. On time. On budget.” slogan.
 
 [Proposal](PROPOSAL.md) · [Technology](TECH_STACK.md) · [Cloudflare Pages Free](#cloudflare-pages-free) · [Deployment guide](DEPLOYMENT.md) · [Style guide](STYLE_GUIDE.md) · [Add photos](https://github.com/ricardosaracino/cc-drywall-media#add-photos) · [Media inventory](https://github.com/ricardosaracino/cc-drywall-media/blob/main/INVENTORY.md) · [Privacy](PRIVACY.md) · [Contributor instructions](AGENTS.md) · [Changes](CHANGES.md)
 
-![C&C Drywall homepage with the service menu and quote link](https://raw.githubusercontent.com/ricardosaracino/cc-drywall-media/main/previews/desktop.png)
+![C&C Drywall homepage with the quote link](https://raw.githubusercontent.com/ricardosaracino/cc-drywall-media/main/previews/desktop.png)
 
 [View the mobile homepage](https://github.com/ricardosaracino/cc-drywall-media/blob/main/previews/mobile.png)
 
@@ -26,11 +26,11 @@ If you see **Deploy command** or **Preview command**, you're in the Workers setu
 | Root directory (advanced)        | Leave blank                |
 | Environment variables (advanced) | Leave blank                |
 
-Click **Save and Deploy**. Once the build succeeds, open the assigned `pages.dev` address. Check the gallery at `/projects` and the quote links at `/project-contactform` before making any DNS changes.
+Click **Save and Deploy**. Once the build succeeds, open the assigned `pages.dev` address. Check the gallery at `/projects` and the quote form at `/project-contactform` before making any DNS changes.
 
 **Photos.** Each build downloads the latest snapshot of [cc-drywall-media](https://github.com/ricardosaracino/cc-drywall-media) from `main` and publishes the optimized images with the site. Visitors load them from the site's domain. After a photo-only update, start a new Pages build or [enable automatic rebuilds](DEPLOYMENT.md#automatic-photo-updates).
 
-**Inquiries.** The free setup uses phone links and opens the visitor's email app. Server-side email delivery and file uploads stay disabled. No R2 bucket or Mailtrap account is required. See the [deployment guide](DEPLOYMENT.md) for verification steps and optional integrations.
+**Inquiries.** The free setup displays the quote and trade forms. Visitors can prepare a message, copy it into their email app and attach files there before sending. Server-side email delivery and file uploads stay disabled. No R2 bucket or Mailtrap account is required. See the [deployment guide](DEPLOYMENT.md) for verification steps and optional integrations.
 
 ## Run locally
 
@@ -48,7 +48,7 @@ npm run check
 npm run preview
 ```
 
-Open [localhost:8788](http://localhost:8788). The [free preview](DEPLOYMENT.md) uses direct phone and email links. It needs no database, storage subscription or mail service. Server-side forms are optional. File uploads have a separate opt-in and are disabled by default.
+Open [localhost:8788](http://localhost:8788). The [free preview](DEPLOYMENT.md) offers phone links and prepares email text in the browser. It needs no database, storage subscription or mail service. Server-side delivery is optional. File uploads have a separate opt-in and are disabled by default.
 
 ## Add photos
 

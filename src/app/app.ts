@@ -15,11 +15,9 @@ export class App {
   readonly home = signal(true);
   readonly socials = socials;
   readonly links = [
-    ['Services', '/our-services'],
-    ['Residential', '/residential'],
-    ['Commercial', '/commercial'],
+    ['Home', '/'],
     ['Our Work', '/projects'],
-    ['About', '/about-us'],
+    ['About', '/#about'],
   ];
   private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly menu = viewChild.required<ElementRef<HTMLElement>>('menu');

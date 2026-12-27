@@ -2,7 +2,7 @@
 
 ## Information you provide
 
-When you call or email us, we receive the details you choose to share. An email link opens your own email app. You decide when to send the message. These can include your name, company, phone number, email, project location, timing, requested services, work experience, pay preferences and an optional photo or plan. Only include details you have permission to share. Keep identification documents and sensitive records out of attachments.
+When you call or email us, we receive the details you choose to share. When you choose Prepare email, the website creates a message on this page. Copy details puts the message on your clipboard. You decide when to paste and send it in your email app. These can include your name, company, phone number, email, project location, timing, requested services, work experience, pay preferences and an optional photo or plan. Only include details you have permission to share. Keep identification documents and sensitive records out of attachments.
 
 ## How we use your information
 
@@ -14,7 +14,7 @@ Cloudflare hosts the site, processes network information such as your IP address
 
 ## Reviews and external websites
 
-Project galleries load directly from this website. We do not use advertising trackers or save drafts in browser storage. If you select Show reviews, SociableKIT loads Google reviews and may receive your IP address, browser information and cookies. Links to Google, Instagram, Facebook and TikTok open services with their own privacy practices.
+Project galleries load directly from this website. We do not use advertising trackers or save drafts in browser storage. The homepage automatically loads Google reviews from SociableKIT as you approach the reviews section. SociableKIT and its providers may receive your IP address, browser information and cookies. Links to Google, Instagram, Facebook and TikTok open services with their own privacy practices.
 
 ## Your choices
 

@@ -10,22 +10,22 @@
 | Verification    | Cloudflare Turnstile                                            | Widget on enabled forms and server verification of the token, hostname and action     |
 | Private storage | Cloudflare R2                                                   | One optional inquiry file and a seven-day deletion rule                               |
 | Messaging       | Mailtrap Email API                                              | Transactional mail to the configured business inbox with a customer reply address     |
-| Reviews         | Existing SociableKIT Google reviews embed                       | Loads on request. A Google Maps link works independently.                             |
+| Reviews         | Existing SociableKIT Google reviews embed                       | Loads automatically near the reviews section. A Google Maps link works independently. |
 | Quality         | ESLint, angular-eslint, Stylelint, Prettier, Vitest, Playwright | Formatting, accessibility rules, route coverage, server behaviours and browser checks |
 
 ## Photo publishing
 
 [The media repository](https://github.com/ricardosaracino/cc-drywall-media) contains the project photos, service assets, logo, hero and README previews. The app repository contains the routing, copy, cover filenames and [media defaults](media/source.json). The public URLs stay on C&C's domain.
 
-The build reads the local folder specified by `MEDIA_SOURCE` or takes a temporary shallow clone from a public HTTPS Git remote. It reads the chosen `MEDIA_BRANCH`, validates each configured album and derives URL-safe WebP names. JPEG and PNG uploads are rotated and converted. Optimized, metadata-free WebP images up to 1,600 pixels on the long edge pass through unchanged. Sharp makes thumbnails up to 480 × 420 pixels. The build publishes selected service photos and the two brand assets under their original URLs. The screenshots and unused website collection stay out of the deployment.
+The build reads the local folder specified by `MEDIA_SOURCE` or takes a temporary shallow clone from a public HTTPS Git remote. It reads the chosen `MEDIA_BRANCH`, validates each configured album and derives URL-safe WebP names. JPEG and PNG uploads are rotated and converted. Optimized, metadata-free WebP images up to 1,600 pixels on the long edge pass through unchanged. Sharp crops project covers to 760 × 460 pixels and album previews to 800 × 600 pixels without enlarging smaller sources. High-density screens can load the full WebP for project covers. The build publishes selected service photos and the two brand assets under their original URLs. The screenshots and unused website collection stay out of the deployment.
 
 The site rebuilds the file list, covers, counts and sitemap together. The generated media directory is replaced after successful conversion. Unavailable sources, missing or empty project folders, duplicate output filenames and unsupported uploads stop the build. The last successful Pages deployment remains available. A new media commit can request a Pages rebuild using an optional secret in the media repository.
 
 ## Request paths
 
-Without a Turnstile site key, the quote and trade pages open the visitor’s email app and offer phone links. The default Pages configuration has no R2 bindings. Server-side submissions need separate configuration and attachments also require `ENABLE_ATTACHMENTS=true` and a private R2 binding.
+Without a Turnstile site key, both forms prepare a message locally. Visitors copy it and send it in their own email app. The email link includes only the business address and a fixed subject. The default Pages configuration has no R2 bindings. Server-side submissions need separate configuration and attachments also require `ENABLE_ATTACHMENTS=true` and a private R2 binding.
 
-A visitor can open any public page directly. Angular produces HTML at build time. The browser hydrates controls for navigation, galleries, the review embed and inquiry forms. Links to albums and full-size images remain usable without client-side navigation. A top-level 404 page keeps unknown paths from returning a successful home page.
+A visitor can open any public page directly. Angular produces HTML at build time. The browser hydrates controls for navigation, galleries and inquiry forms. Links to albums and full-size images remain usable without client-side navigation. A top-level 404 page keeps unknown paths from returning a successful home page.
 
 When enabled, both forms send multipart data to `POST /api/inquiry`. The function checks the origin, configuration, size, consent, service allowlist and fields before contacting Turnstile. It checks type and file signature before writing a JPEG, PNG, WebP or PDF to private storage. The maximum attachment size is 20 MiB. The signature check is a format check only. Treat downloaded files as untrusted.
 

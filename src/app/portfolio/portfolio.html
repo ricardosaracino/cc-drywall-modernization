@@ -9,10 +9,10 @@
       @for (i of indexes(); track i) {
         <a [href]="photo(p, i)" (click)="open($event, viewer, i)"
           ><img
-            [src]="photo(p, i, true)"
+            [src]="photo(p, i, 'thumbs')"
             [alt]="p.name + ' · ' + p.category + ' drywall project, photo ' + (i + 1)"
-            width="480"
-            height="360"
+            width="800"
+            height="600"
             [loading]="i < 4 ? 'eager' : 'lazy'"
         /></a>
       }

@@ -61,3 +61,13 @@ button:disabled {
   font-size: 0.94rem;
   margin-top: 6px;
 }
+.email-note {
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background: var(--paper);
+  border-left: 4px solid var(--blue);
+}
+aside,
+form {
+  overflow-wrap: anywhere;
+}

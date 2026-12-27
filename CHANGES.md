@@ -6,8 +6,14 @@
 
 - Introduce a mobile-friendly homepage with direct quote and call actions, service previews and C&C’s Google reviews.
 - Browse completed projects by category and view local photographs with keyboard and touch controls.
-- Request estimates and ask about trade work by phone or email. Configured sites can also accept online forms and private uploads.
+- Fill out a quote or trade form and prepare an email. Sites with delivery configured can accept online submissions and optional attachments.
 - Publish homeowner guidance, frequently asked questions and a privacy policy.
+
+### Improved
+
+- Find all seven services, company information, homeowner tips and common questions on the homepage. Use Home, Our Work and About to navigate.
+- See the framing crew on the second slide and read Google reviews without an extra click.
+- Show sharper project covers and larger photo previews in every album.
 
 ### Security
 

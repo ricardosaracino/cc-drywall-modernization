@@ -24,7 +24,7 @@ The source of truth is [src/styles.scss](src/styles.scss). Use a shared token wh
 - Use the self-hosted Anton face for the three-line home headline. Set the rest in Inter. Use 16px as the body baseline, a 1.55 line height and fluid headings.
 - Use one H1 on each page. Keep section headings short, use blue uppercase kickers for context and preserve the original wordmark without retyping it.
 - Use the shared `.wrap` and `.section` classes. The desktop content width is 92.5%, capped at 1,584px. On phones use 90%. Use the shared gap and section variables and 4px increments within components.
-- Above 900px, show three service or project cards in a row. Use two through tablet widths and one at 620px or below. Individual project galleries use two to four columns.
+- Above 900px, arrange the seven service photographs in rows of three and four. At smaller widths, lead with one wide photo and pair the remaining services. Project cards use three columns on desktop, two on tablets and one at 620px or below. Individual project galleries use two to four columns.
 - Keep controls in reading order. At compact widths, move the primary navigation into a menu. Keep the phone and quote actions in the header.
 
 ## Components and content

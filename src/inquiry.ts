@@ -21,3 +21,26 @@ export const fieldLabels = {
   message: 'Details',
 };
 export type InquiryField = keyof typeof fieldLabels;
+
+export function inquiryFields(worker: boolean): InquiryField[] {
+  return [
+    'name',
+    'company',
+    'email',
+    'phone',
+    'category',
+    ...((worker ? ['experience', 'crew', 'pay'] : ['location', 'timeline']) as InquiryField[]),
+    'message',
+  ];
+}
+
+export function inquiryText(form: FormData, worker: boolean) {
+  const lines = ['Services: ' + form.getAll('services').join(', ')];
+  for (const field of inquiryFields(worker)) {
+    const value = form.get(field);
+    if (typeof value === 'string' && value.trim()) {
+      lines.push(fieldLabels[field] + ': ' + value.trim());
+    }
+  }
+  return lines.join('\n');
+}

@@ -45,13 +45,13 @@
     }
   </div>
 </section>
-<section class="wrap service-list">
+<section id="services" class="wrap service-list">
   <div class="section-head">
     <div>
       <p class="kicker">Our services</p>
       <h2>From framing to finish.</h2>
     </div>
-    <a class="link" href="/our-services">All services <span aria-hidden="true">→</span></a>
+    <a class="link" href="#faq">Common questions <span aria-hidden="true">↓</span></a>
   </div>
   <app-cards [services]="services" />
 </section>
@@ -67,7 +67,29 @@
     <app-cards [projects]="featured" />
   </div>
 </section>
-<section id="reviews" class="section wrap">
+<section id="about" class="wrap section grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+  <div>
+    <p class="kicker">About C&amp;C Drywall</p>
+    <h2>One crew from framing to paint.</h2>
+    <p class="lead">
+      We work with homeowners, builders and businesses across Ottawa and the Valley. We frame
+      basement walls, finish custom homes and fit out shops and offices.
+    </p>
+    <p class="lead">
+      We walk through your plans with you, agree on the finish and put the work and timeline in your
+      estimate. If the plans change, we review the cost and timing with you first.
+    </p>
+  </div>
+  <img
+    class="w-full aspect-[3/2] object-cover"
+    src="/site/725070_314039.webp"
+    alt="Finished walls and glass partitions at Kemptville Landing"
+    width="1600"
+    height="1200"
+    loading="lazy"
+  />
+</section>
+<section id="reviews" class="wrap border-t border-[var(--line)] section">
   <div class="section-head">
     <div>
       <p class="kicker">Client feedback</p>
@@ -81,21 +103,26 @@
       >Read on Google ↗</a
     >
   </div>
-  @if (reviews()) {
-    <iframe
-      title="Google reviews for C&C Drywall Ottawa"
-      src="https://widgets.sociablekit.com/google-reviews/iframe/25699444"
-      referrerpolicy="no-referrer"
-      width="100%"
-      height="640"
-    ></iframe>
-  } @else {
-    <div class="review-panel flex flex-wrap items-center justify-between gap-5">
-      <div>
-        <h3>Hear from our clients.</h3>
-        <p>Load reviews from SociableKIT or read them directly on Google.</p>
-      </div>
-      <button class="btn compact" (click)="reviews.set(true)">Show reviews</button>
+  <iframe
+    title="Google reviews for C&C Drywall Ottawa"
+    src="https://widgets.sociablekit.com/google-reviews/iframe/25699444"
+    loading="lazy"
+    referrerpolicy="no-referrer"
+    width="100%"
+    height="640"
+  ></iframe>
+</section>
+<section id="faq" class="shade section">
+  <div class="wrap grid gap-7 lg:grid-cols-[2fr_3fr]">
+    <div>
+      <p class="kicker">Plan your project</p>
+      <h2>Common questions</h2>
+      <p class="lead">
+        For a project estimate, tell us where the work is, when you want to start and which services
+        you need.
+      </p>
+      <a class="btn mt-6" href="/project-contactform">Contact us ↗</a>
     </div>
-  }
+    <app-questions />
+  </div>
 </section>

@@ -4,7 +4,7 @@ Deploy the GitHub project to a Cloudflare Pages preview first. Connect the publi
 
 ## 1. Stay on Pages Free
 
-Use an account on the Workers Free plan. Leave billing upgrades, R2, paid image processing and external email delivery disabled. Start with the assigned `.pages.dev` address. The site serves the photos as static files and opens the visitor's email app for quotes and trade inquiries. The default configuration does not require a payment method or a storage bucket. Check [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [Functions usage](https://developers.cloudflare.com/pages/functions/pricing/) before publishing.
+Use an account on the Workers Free plan. Leave billing upgrades, R2, paid image processing and external email delivery disabled. Start with the assigned `.pages.dev` address. The site serves the photos as static files and lets visitors prepare quote and trade messages for their own email app. The default configuration does not require a payment method or a storage bucket. Check [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [Functions usage](https://developers.cloudflare.com/pages/functions/pricing/) before publishing.
 
 For this configuration, complete steps 2 and 4. Skip optional integrations and domain changes. Leave all form keys and `ENABLE_ATTACHMENTS` unset.
 
@@ -39,22 +39,22 @@ To change where images come from, set the optional build variables `MEDIA_SOURCE
 
 ## 3. Optional server-side forms
 
-Skip this section for the free contact-link deployment. Do not enable a paid subscription or metered service without separate approval.
+Skip this section to use the free email preparation flow. Do not enable a paid subscription or metered service without separate approval.
 
 1. Only if separately approved for file uploads, create private R2 buckets named `cc-drywall-inquiries` and `cc-drywall-inquiries-preview`. Leave public access, custom domains and public development URLs disabled. Configure an **object lifecycle rule** to delete uploaded objects after **7 days** on both buckets. The application checks age separately. Add the matching `UPLOADS` R2 bindings to [wrangler.jsonc](wrangler.jsonc) for production and preview. Set `ENABLE_ATTACHMENTS=true` only when these bindings are ready. Omit this step for text-only forms.
 2. Create a managed Turnstile widget for `www.ccdrywallottawa.com`. Create a separate widget for the controlled preview hostname if testing submissions there. Register the exact host you will test. The server checks the returned hostname and the action `inquiry`.
 3. Verify the sending domain in Mailtrap Email Sending. Configure the prescribed DNS authentication records without overwriting the existing mail routing or creating a second SPF policy. Obtain a sending token limited to the appropriate domain. Choose a verified From address and the monitored inbox that will receive both kinds of inquiries.
 4. Confirm the business accepts the privacy text and retention schedule. Mailbox retention and already downloaded attachments are managed by the business separately from R2.
 
-| Name                 | Where                              | Purpose                                                                                                     |
-| -------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `TURNSTILE_SITE_KEY` | Public build variable              | Widget site key. Rebuild when changed. Leave blank to disable online submissions and offer phone and email. |
-| `TURNSTILE_SECRET`   | Encrypted Pages Functions secret   | Turnstile verification for that widget                                                                      |
-| `MAILTRAP_TOKEN`     | Encrypted Pages Functions secret   | Transactional sending token                                                                                 |
-| `QUOTE_FROM`         | Pages Functions variable or secret | Verified sender email, with no display name                                                                 |
-| `QUOTE_TO`           | Pages Functions variable or secret | One monitored recipient email                                                                               |
-| `ENABLE_ATTACHMENTS` | Public build variable              | Leave unset to keep uploads disabled                                                                        |
-| `UPLOADS`            | R2 binding                         | Environment-specific private bucket defined in Wrangler                                                     |
+| Name                 | Where                              | Purpose                                                                         |
+| -------------------- | ---------------------------------- | ------------------------------------------------------------------------------- |
+| `TURNSTILE_SITE_KEY` | Public build variable              | Widget site key. Rebuild when changed. Leave blank for local email preparation. |
+| `TURNSTILE_SECRET`   | Encrypted Pages Functions secret   | Turnstile verification for that widget                                          |
+| `MAILTRAP_TOKEN`     | Encrypted Pages Functions secret   | Transactional sending token                                                     |
+| `QUOTE_FROM`         | Pages Functions variable or secret | Verified sender email, with no display name                                     |
+| `QUOTE_TO`           | Pages Functions variable or secret | One monitored recipient email                                                   |
+| `ENABLE_ATTACHMENTS` | Public build variable              | Leave unset to keep uploads disabled                                            |
+| `UPLOADS`            | R2 binding                         | Environment-specific private bucket defined in Wrangler                         |
 
 Configure the four runtime values under the Pages project’s settings for variables and secrets. Saving secrets requires a new deployment. Keep them out of build logs and Git. Set preview and production separately. Restrict preview builds with credentials to trusted branches, use a test recipient and keep production credentials out of previews. The default preview can run without submission credentials. Turnstile, email and the storage binding are required for the full flow.
 
@@ -76,7 +76,7 @@ After the Git build, check the project’s assigned Pages hostname before changi
 - Check the logo, phone link, mobile menu, slideshow and Google reviews. Open a project, change photos, press Escape and confirm the link regains focus.
 - Visit `/residential`, `/commercial`, `/our-services`, `/project-contactform` and `/worker-splashpage`. Expect a 200 without an extra slash. Verify that `/new-home` permanently redirects to `/` and an unknown path returns 404.
 - Check `/sitemap.xml`, `/robots.txt`, canonicals, security headers and the preview’s noindex header. The public domain must remain indexable. Verify the widget loads on the final hostname.
-- In the free configuration, check the quote and trade email links and confirm that no upload fields are shown.
+- In the free configuration, fill out both forms using sample data. Confirm Prepare email displays a copyable message and the mail link contains only the recipient and subject. Check that there is no upload field or request to the inquiry API.
 - Only with a configured test inbox and private storage, submit a quote and trade inquiry. Confirm receipt, correct Reply-To and a working attachment link. Check that the file is private, that an invalid key returns 404 and that both R2 lifecycle rules are active. Check the inbox and spam folder. Never use real customer details in a test.
 - The browser should retain the visitor's input if sending fails. A 403 can indicate an expired token, an origin mismatch or an unauthorized widget hostname. A 503 indicates unavailable configuration or a provider. A 502 calls for checking provider status, the verified sender and the R2 binding.
 

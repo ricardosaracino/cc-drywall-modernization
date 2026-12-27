@@ -98,7 +98,7 @@ export function albumFiles(folder) {
   return [...entries].sort(([a], [b]) => order.compare(a, b) || a.localeCompare(b, 'en'));
 }
 
-export async function renderPhoto(src, dest, thumb) {
+export async function renderPhoto(src, dest, thumb, cover) {
   const bytes = readFileSync(src);
   const image = sharp(bytes);
   const metadata = await image.metadata();
@@ -121,10 +121,17 @@ export async function renderPhoto(src, dest, thumb) {
         .webp({ quality: 82 })
         .toBuffer();
   writeFileSync(dest, full);
-  await sharp(full)
-    .resize({ width: 480, height: 420, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 74 })
-    .toFile(thumb);
+  // Match each grid's crop so wide and portrait photos keep enough detail after cropping.
+  const preview = (path, width, height) =>
+    sharp(bytes)
+      .rotate()
+      .resize({ width, height, fit: 'cover', withoutEnlargement: true })
+      .webp({ quality: 86 })
+      .toFile(path);
+  await preview(thumb, 800, 600);
+  if (cover) {
+    await preview(cover, 760, 460);
+  }
 }
 
 export async function prepareMedia({ projects, services }) {
@@ -133,7 +140,12 @@ export async function prepareMedia({ projects, services }) {
     const source = getSource(work);
     const output = join(work, 'output');
     const gallery = directory(join(source, 'gallery'));
-    const siteImages = new Set([...services.map((s) => s.image), '166177_612447', '221951_307334']);
+    const siteImages = new Set([
+      ...services.map((s) => s.image),
+      '166177_612447',
+      '818970_264843',
+      '725070_314039',
+    ]);
     for (const [from, to, names] of [
       ['images', 'images', ['cc-drywall.png', 'finishing.webp']],
       ['website', 'site', [...siteImages].map((id) => id + '.webp')],
@@ -162,17 +174,24 @@ export async function prepareMedia({ projects, services }) {
             ' is missing.',
         );
       }
+      const coverIndex = Math.max(0, cover);
       mkdirSync(join(folder, 'thumbs'), { recursive: true });
+      mkdirSync(join(folder, 'covers'), { recursive: true });
       for (let i = 0; i < photos.length; i += 6) {
         await Promise.all(
           photos
             .slice(i, i + 6)
             .map(([name, src]) =>
-              renderPhoto(src, join(folder, name), join(folder, 'thumbs', name)),
+              renderPhoto(
+                src,
+                join(folder, name),
+                join(folder, 'thumbs', name),
+                name === files[coverIndex] ? join(folder, 'covers', name) : undefined,
+              ),
             ),
         );
       }
-      albums.push({ ...project, files, count: files.length, cover: Math.max(0, cover) + 1 });
+      albums.push({ ...project, files, count: files.length, cover: coverIndex + 1 });
     }
     // Only replace generated content after every image has passed validation.
     if (existsSync('generated-media')) {
