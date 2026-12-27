@@ -1,0 +1,25 @@
+@for (s of services(); track s.slug) {
+  <a class="tile" [href]="'/' + s.slug"
+    ><img
+      [src]="'/site/' + s.image + '.webp'"
+      alt=""
+      loading="lazy"
+      width="760"
+      height="460"
+    /><span class="caption">{{ s.name }}</span></a
+  >
+}
+@for (p of projects(); track p.slug) {
+  <a class="tile" [href]="'/projects/' + p.slug"
+    ><img
+      [src]="photo(p, p.cover - 1, true)"
+      [srcset]="photo(p, p.cover - 1, true) + ' 1x, ' + photo(p, p.cover - 1) + ' 2x'"
+      alt=""
+      loading="lazy"
+      width="760"
+      height="460"
+    /><span class="caption"
+      >{{ p.name }}<small>{{ p.area }} · {{ p.count }} photos</small></span
+    ></a
+  >
+}

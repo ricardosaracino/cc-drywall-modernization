@@ -1,0 +1,101 @@
+<section class="hero" aria-label="Ottawa drywall contractors">
+  <img
+    class="hero-shot"
+    width="1984"
+    height="794"
+    [src]="slides[current()]"
+    fetchpriority="high"
+    alt=""
+  />
+  <div class="wrap relative">
+    <div class="eyebrow">Ottawa &amp; the Valley</div>
+    <h1>Done right<span>.</span><br />On time<span>.</span><br />On budget<span>.</span></h1>
+    <p>Residential and commercial drywall in Ottawa for over 20 years.</p>
+    <div class="actions flex flex-wrap items-center">
+      <a class="btn" href="/project-contactform"
+        >Get a Free Quote <span aria-hidden="true">↗</span></a
+      >
+      <a class="ghost" href="/projects">View Our Work <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="controls flex items-center gap-3">
+    <span class="sr-only" aria-live="polite">Photo {{ current() + 1 }} of {{ slides.length }}</span>
+    <div class="track" aria-hidden="true">
+      <div [style.transform]="'translateX(' + current() * 100 + '%)'"></div>
+    </div>
+    @for (step of [-1, 1]; track step) {
+      <button
+        type="button"
+        class="circle"
+        [attr.aria-label]="step === 1 ? 'Next photo' : 'Previous photo'"
+        (click)="move(step)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+          aria-hidden="true"
+        >
+          <path [attr.d]="step === 1 ? 'm9 5 7 7-7 7' : 'm15 5-7 7 7 7'" />
+        </svg>
+      </button>
+    }
+  </div>
+</section>
+<section class="wrap service-list">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Our services</p>
+      <h2>From framing to finish.</h2>
+    </div>
+    <a class="link" href="/our-services">All services <span aria-hidden="true">→</span></a>
+  </div>
+  <app-cards [services]="services" />
+</section>
+<section class="section shade">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Our work</p>
+        <h2>Across the Ottawa Valley.</h2>
+      </div>
+      <a class="link" href="/projects">All projects →</a>
+    </div>
+    <app-cards [projects]="featured" />
+  </div>
+</section>
+<section id="reviews" class="section wrap">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Client feedback</p>
+      <h2>Google reviews</h2>
+    </div>
+    <a
+      class="link"
+      href="https://www.google.com/maps/search/?api=1&amp;query=C%26C+Drywall+Ottawa&amp;query_place_id=ChIJPXr4AQIEzkwR6x05GkTzhog"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Read on Google ↗</a
+    >
+  </div>
+  @if (reviews()) {
+    <iframe
+      title="Google reviews for C&C Drywall Ottawa"
+      src="https://widgets.sociablekit.com/google-reviews/iframe/25699444"
+      referrerpolicy="no-referrer"
+      width="100%"
+      height="640"
+    ></iframe>
+  } @else {
+    <div class="review-panel flex flex-wrap items-center justify-between gap-5">
+      <div>
+        <h3>Hear from our clients.</h3>
+        <p>Load reviews from SociableKIT or read them directly on Google.</p>
+      </div>
+      <button class="btn compact" (click)="reviews.set(true)">Show reviews</button>
+    </div>
+  }
+</section>

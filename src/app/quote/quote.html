@@ -1,0 +1,146 @@
+<app-intro [page]="page()" />
+<div class="wrap section grid items-start gap-12 lg:grid-cols-[2fr_1fr]">
+  @if (!configured) {
+    <div class="contact-options">
+      <h2>{{ worker() ? 'Tell us about your experience.' : 'Tell us about your project.' }}</h2>
+      <p class="lead">
+        @if (worker()) {
+          Email your trade, years of experience, availability and contact number.
+        } @else {
+          Include the project location, the work you need, your timeline and a phone number. You can
+          attach a photo or plan to your email.
+        }
+      </p>
+      <a
+        class="btn mt-7"
+        [href]="
+          worker()
+            ? 'mailto:joe@ccdrywallottawa.com?subject=Trade%20inquiry'
+            : 'mailto:joe@ccdrywallottawa.com?subject=Quote%20request'
+        "
+      >
+        {{ worker() ? 'Email a trade inquiry' : 'Request a quote by email' }} ↗
+      </a>
+    </div>
+  } @else if (success()) {
+    <div role="status">
+      <h2>Thanks for getting in touch.</h2>
+      <p class="lead">
+        We received your {{ worker() ? 'trade inquiry' : 'quote request' }}. Our team will follow up
+        using the contact details you provided.
+      </p>
+      <a href="/projects" class="link mt-6">Explore our work →</a>
+    </div>
+  } @else {
+    <form
+      method="post"
+      action="/api/inquiry"
+      enctype="multipart/form-data"
+      #form
+      (submit)="submit($event, form)"
+    >
+      <fieldset class="grid gap-5 sm:grid-cols-2" [disabled]="pending()">
+        <legend>Contact details</legend>
+        <label>Full name <input name="name" required maxlength="120" autocomplete="name" /></label>
+        <label
+          >Company (optional)<input name="company" maxlength="120" autocomplete="organization"
+        /></label>
+        <label
+          >Email<input name="email" type="email" required maxlength="254" autocomplete="email"
+        /></label>
+        <label
+          >Phone number<input
+            name="phone"
+            type="tel"
+            required
+            minlength="7"
+            maxlength="32"
+            autocomplete="tel"
+        /></label>
+        <label
+          >{{ worker() ? 'Industry' : 'Project type'
+          }}<select name="category" required>
+            <option value="">Choose a type</option>
+            @for (option of choices(); track option) {
+              <option>{{ option }}</option>
+            }
+          </select></label
+        >
+        @if (worker()) {
+          <label>Years of experience<input name="experience" required maxlength="120" /></label>
+          <label
+            >How do you work?<input
+              name="crew"
+              placeholder="Solo or with a crew"
+              required
+              maxlength="120"
+          /></label>
+          <label>Preferred pay arrangement<input name="pay" required maxlength="120" /></label>
+        } @else {
+          <label
+            >Project location<input
+              required
+              name="location"
+              placeholder="Street address and postal code"
+              maxlength="250"
+          /></label>
+          <label class="sm:col-span-2"
+            >Project timeline<input
+              required
+              name="timeline"
+              maxlength="250"
+              placeholder="Ideal start date and any deadlines"
+          /></label>
+        }
+      </fieldset>
+      <fieldset class="grid gap-3 sm:grid-cols-2" [disabled]="pending()">
+        <legend>{{ worker() ? 'Trades offered' : 'Services needed' }}</legend>
+        @for (service of services; track service) {
+          <label class="check"
+            ><input
+              type="checkbox"
+              name="services"
+              [value]="service"
+              [checked]="selected === service"
+            />{{ service }}</label
+          >
+        }
+      </fieldset>
+      <label
+        >{{ worker() ? 'Tell us about your work' : 'Describe your project'
+        }}<textarea rows="5" required name="message" maxlength="4000"></textarea>
+      </label>
+      @if (attachments) {
+        <label class="mt-5 block"
+          >Photo or plan (optional)<input
+            name="attachment"
+            type="file"
+            [accept]="accept"
+            aria-describedby="file-note"
+        /></label>
+        <p id="file-note">One JPEG, PNG, WebP or PDF up to 20 MB. Leave out personal documents.</p>
+      }
+      <label class="check my-6"
+        ><input type="checkbox" name="consent" value="yes" required /><span
+          >I agree to C&amp;C Drywall using my details to respond to this inquiry as explained in
+          the <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</span
+        ></label
+      >
+      <div #widget></div>
+      @if (error()) {
+        <p role="alert">{{ error() }}</p>
+      }
+      <button type="submit" class="btn mt-4" [disabled]="pending() || !configured">
+        {{ pending() ? 'Sending…' : worker() ? 'Send inquiry' : 'Request a free quote' }} ↗
+      </button>
+    </form>
+  }
+  <aside class="shade p-7">
+    <h2>Contact us</h2>
+    <a class="link mt-4" href="tel:+16137901591">613-790-1591</a><br /><a
+      class="link"
+      href="mailto:joe@ccdrywallottawa.com"
+      >joe&#64;ccdrywallottawa.com</a
+    ><br /><a class="link" href="mailto:josef@ccdrywallottawa.com">josef&#64;ccdrywallottawa.com</a>
+  </aside>
+</div>

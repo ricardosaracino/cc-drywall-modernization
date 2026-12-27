@@ -1,0 +1,62 @@
+.filter {
+  font-weight: 720;
+  border-bottom: 3px solid transparent;
+  padding-bottom: 8px;
+}
+.filter:hover,
+.filter[aria-current] {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.gallery img {
+  aspect-ratio: 4/3;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: var(--paper);
+}
+.gallery a:hover {
+  filter: brightness(0.85);
+}
+dialog {
+  margin: auto;
+  background: var(--dark);
+  width: 96vw;
+  height: 94dvh;
+  max-width: 1600px;
+  color: white;
+  border: 0;
+  padding: 0;
+}
+dialog::backdrop {
+  background: #010810eb;
+}
+.viewer-controls {
+  height: 72px;
+  padding: 12px 3%;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+}
+.viewer-controls span {
+  white-space: nowrap;
+  margin-left: auto;
+}
+.circle {
+  flex-shrink: 0;
+  background: #0009;
+}
+.photo {
+  width: 100%;
+  height: calc(100% - 72px);
+  object-fit: contain;
+}
+.previous,
+.next {
+  position: absolute;
+  top: 50%;
+}
+.previous {
+  left: 2%;
+}
+.next {
+  right: 2%;
+}

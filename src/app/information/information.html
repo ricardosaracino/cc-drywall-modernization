@@ -1,0 +1,64 @@
+<app-intro [page]="page()" />
+<div class="wrap section grid gap-12 lg:grid-cols-[2fr_1fr]">
+  <div class="prose">
+    @switch (page().slug) {
+      @case ('privacy') {
+        @for (section of privacy; track section.title) {
+          <h2>{{ section.title }}</h2>
+          <p>{{ section.body }}</p>
+        }
+      }
+      @case ('faq-about') {
+        @for (f of faq; track f[0]) {
+          <details>
+            <summary>{{ f[0] }}</summary>
+            <p>{{ f[1] }}</p>
+          </details>
+        }
+      }
+      @case ('homeowner-tips') {
+        <h2>Photograph the whole room</h2>
+        <p>
+          Stand in a doorway so we can see the walls, ceiling and access route together. Add a
+          close-up of any damage with a ruler beside it. Include room dimensions and the ceiling
+          height.
+        </p>
+        <h2>Decide where the work should stop</h2>
+        <p>
+          Some homeowners have a painter lined up. Others want the room finished in one visit from
+          the same team. Tell us if you need board only, a sanded surface, primer or the final paint
+          coat.
+        </p>
+        <h2>Plan the handoff</h2>
+        <p>
+          Before the walls close, confirm that electrical, plumbing and insulation work is complete
+          and any required inspections are finished. Arrange access for full sheets and clear
+          fragile items from the path.
+        </p>
+      }
+      @default {
+        <h2>One crew from framing to paint</h2>
+        <p>
+          In a home, that might mean shaping the curve of a stairwell or keeping a basement
+          comfortable for two households. In a shop, it might mean fitting new walls around an
+          existing ceiling grid before opening day.
+        </p>
+        <h2>How we plan the work</h2>
+        <p>
+          We review your plans, walk through the scope and agree on what you want handed over to the
+          next trade. Your estimate sets out the work and its expected timeline. If the scope
+          changes, we document it with you.
+        </p>
+        <a class="link mt-5" href="/projects">Explore our work →</a>
+      }
+    }
+  </div>
+  <aside>
+    <h2>Contact us</h2>
+    <a class="link mt-4" href="tel:+16137901591">613-790-1591</a><br /><a
+      class="link"
+      href="mailto:joe@ccdrywallottawa.com"
+      >joe&#64;ccdrywallottawa.com</a
+    ><br /><a class="btn mt-5" href="/project-contactform">Get a Free Quote ↗</a>
+  </aside>
+</div>

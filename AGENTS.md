@@ -1,0 +1,109 @@
+# Agent instructions for C&C Drywall
+
+Adapted from [Snap Copy Web](https://github.com/ricardosaracino/snap-copy-web/blob/main/AGENTS.md).
+These instructions apply throughout this repository.
+
+## Project scope
+
+- Work in `cc-drywall-modernization` only. Preserve unrelated edits and inspect the current Git state first.
+- Limit work to the user's current request. A technical question calls for an answer and read-only investigation. Wait for a request to change files.
+- A request to publish code to GitHub does not authorize changing DNS, contacting customers, publishing a release or deploying to the customer's production site.
+- Keep the README architecture, proposal and deployment runbook consistent with changes to the stack, paths, dependencies and environment.
+
+## Responsibilities
+
+- Keep inquiry data in memory. Never put form values, attachments, keys or tokens into device storage, analytics, URLs or logs. Only public site settings belong in the browser bundle.
+- Use one set of service names and upload constraints. Put shared rules in `src/inquiry.ts`. Validate all submissions in Pages Functions. Fail closed if configuration is missing. The client must show delivery errors and retain form input for retry.
+- Keep API clients focused on HTTP. Return typed observables, preserve status codes, and keep view state with the owning feature. Use focused helpers for shared logic. Keep secrets and private storage on the server.
+- Do not use Angular `@defer` or RxJS `defer()` as an optimization unless the user requests it explicitly.
+- Keep all images in the separate `cc-drywall-media` repository. Use `media/source.json` for the default source, `MEDIA_SOURCE` for an override and `MEDIA_BRANCH` for a remote ref. Use the media preparation script to fetch a shallow snapshot or read a local folder. Keep GPS data, generated media, photo binaries, thumbnails and archives out of this repository. Preserve the media inventory and existing public URLs. Keep illustrations out of completed project albums.
+- Preserve the original canonical URLs, descriptive headings, social previews, structured data and the image sitemap. Test direct navigation and meaningful 404s. Do not add invented claims, testimonials, ratings, locations or credentials.
+
+## TypeScript changes
+
+Whenever you create or edit a `.ts`, `.tsx`, `.mts`, or `.cts` file, run the following steps before handing back the work. Include tests and declaration files. Run commands from the owning package directory.
+
+### Before editing
+
+- Read `package.json`, the applicable `.editorconfig` files, and the project's Prettier and lint configurations. Use the project's package manager, local tools, plugins, and ignore rules.
+- Resolve EditorConfig settings per file. Honour nested overrides, test exceptions, and `unset` values. Follow applicable JetBrains `ij_typescript_*` settings for imports, quotes, semicolons, and braces when writing code.
+
+### After editing
+
+1. **Format the changed files.** Run `npm exec --no -- prettier --write` followed by the quoted paths of the TypeScript files you changed. Keep EditorConfig support enabled. Avoid repository-wide writes.
+2. **Lint the project.** Run `npm run lint`. If the script is missing, run the configured local linter on the changed files, preserving project flags such as `--type-aware`. Fix issues introduced by your changes. Use `lint:fix` only if it can limit writes to the intended files.
+3. **Verify EditorConfig.** Run the project's EditorConfig check script if available, or use a locally installed `editorconfig-checker`. If neither exists, run a local Node.js check against the changed files using their resolved rules. Check encoding, indentation, line endings, trailing whitespace, final newlines, and any active line-length limit. Review IDE-specific rules separately.
+4. **Verify formatting.** Run `npm run format:check`. If the script is missing or excludes any changed TypeScript files, run `npm exec --no -- prettier --check` with those paths.
+
+Repeat the checks after any fixes. Review the diff and preserve unrelated edits. Do not weaken rules, add suppressions, or change project settings to make checks pass.
+
+In the final response, briefly report which checks passed, failed, or could not run. Identify any pre-existing failures or conflicting rules separately.
+
+## Project conventions
+
+- Use Angular 22, TypeScript 6, RxJS, Tailwind 4 and SCSS. Use npm and commit dependency updates with the lockfile.
+- The standalone shell, routes and metadata live directly in `src/app`. Put other components and templates together in the owning feature. Use shared cards and page introductions where applicable. Use the `app` prefix.
+- `src/content.json` owns route and portfolio copy. Use stable cover filenames and derive file lists and counts from the media folders. `PRIVACY.md` supplies the published policy. Run `npm run prepare:site` after changing either. Never patch generated files.
+- Keep Tailwind utilities in the templates and shared design tokens in the global stylesheet. Follow [the style guide](STYLE_GUIDE.md). Use complete utility names. Avoid duplicating equivalent CSS and component variants.
+- Reuse the same form controls, submission flow, validation messages, loading feedback and error handling in quote and trade inquiries.
+
+## UI Consistency
+
+- Follow the existing design system and visual conventions.
+- Reference similar screens and components before implementing changes.
+- Reuse existing components, styles, utilities, and design tokens.
+- Maintain consistent colors, typography, spacing, sizing, alignment, borders, corner radii, shadows, and icons.
+- Follow established layout, formatting, and interaction patterns.
+- Match established CTA labels and their accessible names throughout the site.
+- Preserve responsive behaviour, accessibility, and interactive states.
+- Avoid hardcoded values, arbitrary styling, and unnecessary overrides.
+- Do not introduce new visual conventions or redesign unrelated elements unless explicitly requested.
+- Verify visual consistency and check for regressions before completing changes.
+
+## Components and templates
+
+- Use standalone components. Angular 22 defaults to standalone components and OnPush change
+  detection, so omit redundant `standalone: true` and explicit OnPush declarations.
+- Keep components focused on one responsibility. Follow this project's separate HTML and SCSS file
+  convention, with template and style paths relative to the component TypeScript file.
+- Use `input()` and `output()` for component contracts, and `model()` when two-way binding is needed.
+- Use built-in `@if`, `@for`, and `@switch` control flow. Give `@for` a stable tracking key.
+- Keep templates simple. Move complex transformations into TypeScript or computed signals.
+- Use direct class and style bindings. Import only the directives and pipes a template needs.
+- Declare host bindings and listeners in the decorator's `host` metadata.
+- Lazy-load feature routes when adding independently navigable features.
+- Use semantic HTML, labeled controls, keyboard interaction, visible focus, and appropriate contrast
+  and ARIA attributes. Check accessibility when changing interactive UI.
+- Use `NgOptimizedImage` where appropriate. For gallery thumbnails use native lazy loading, intrinsic dimensions and local WebP assets.
+
+## State, services, and types
+
+- Prefer signals for local state and `computed()` for derived values. Keep transformations pure and
+  update state through `set()` or `update()` with new object or array values as needed.
+- Use RxJS for asynchronous streams. Prefer the async pipe in templates; use `takeUntilDestroyed()`
+  when a component or directive needs a manual subscription that outlives a single operation.
+- Use `inject()` for dependency injection and keep services focused. Prefer Angular 22's `@Service`
+  decorator for new application singleton services.
+- Use native multipart forms with signal-based feedback for both inquiry types.
+- Prefer type inference where the type is clear. Use explicit types at meaningful boundaries and
+  `unknown` with narrowing for uncertain values instead of `any`.
+- Preserve compiler checks. Treat stronger typing as a coding practice. Changes to compiler options
+  should be part of the requested task.
+
+## Testing and workflow
+
+- Use UTF-8, LF, two spaces, a final newline, single quotes in TypeScript, semicolons, braces around control flow and sorted imports. Follow `.editorconfig` and `.prettierrc`. Keep intentional side-effect imports in execution order.
+- Use `npm ci` then `npm run check` for the release checks. Verify that a local `MEDIA_SOURCE` works when offline. Add Vitest cases for validation and failure paths, configuration tests for route and media changes and Playwright tests for user interactions.
+- After UI changes, run `npm run test:e2e` on the production build. Verify small and large screens, focus and keyboard operation, reduced motion, missing configuration and retries. Mock external submissions. Never send real mail during development.
+- Verify changes to documentation with `npm run format:check`. Do not weaken checks to resolve a failure. Report tests and outstanding limitations.
+
+## Commit messages
+
+- By default leave changes uncommitted for manual review. Only commit or push on an explicit user request. Never amend unrelated commits.
+- Review `git status --short --untracked-files=all`, `git diff --cached`, `git diff` and any untracked files. Propose one commit message covering the pending work when handing off uncommitted changes.
+- Use a concise imperative title. Use a blank line before optional bullets, group related changes and omit prefixes, emojis, trailing periods and attribution.
+
+## Changelog
+
+- Update `CHANGES.md` under `## Unreleased` during development. Consolidate duplicate entries, remove reverted work and preserve published history. Use Added, Improved, Fixed, Removed, Security, Breaking Changes or Technical Changes only where relevant.
+- Do not invent versions or dates. Verify versions against `package.json` and the lockfile. Do not bump, tag or publish unless requested. This site has no app store releases.

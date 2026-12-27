@@ -1,0 +1,63 @@
+form,
+fieldset {
+  min-width: 0;
+}
+fieldset {
+  margin-bottom: 30px;
+}
+legend {
+  font-weight: 820;
+  font-size: 1.48rem;
+  margin-bottom: 18px;
+}
+label {
+  font-weight: 680;
+}
+input:not([type='checkbox']),
+textarea,
+select {
+  display: block;
+  width: 100%;
+  background: white;
+  border: 1px solid #8593a6;
+  border-radius: var(--radius);
+  margin-top: 6px;
+  padding: 0.8rem;
+  font-weight: 450;
+}
+input[type='file']::file-selector-button {
+  font-weight: 700;
+  color: var(--blue);
+  margin-right: 16px;
+  cursor: pointer;
+}
+.check {
+  display: flex;
+  gap: 0.6em;
+  align-items: flex-start;
+  font-weight: 520;
+}
+.check input {
+  accent-color: var(--blue);
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+form a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+button:disabled {
+  background: var(--muted);
+  cursor: not-allowed;
+}
+[role='alert'] {
+  color: #9f1239;
+  font-weight: 650;
+}
+#file-note {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin-top: 6px;
+}

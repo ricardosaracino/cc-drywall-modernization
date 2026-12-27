@@ -1,0 +1,285 @@
+{
+  "origin": "https://www.ccdrywallottawa.com",
+  "services": [
+    {
+      "slug": "steel-stud-framing",
+      "name": "Steel Stud Framing",
+      "image": "137175_353373",
+      "body": "We frame partitions, bulkheads and openings for offices, stores and apartment buildings. We start with the floor plan and check the ceiling height, door locations and backing needed for fixtures.",
+      "tip": "Send the layout, ceiling heights and any details for glass partitions or suspended ceilings.",
+      "project": "kawartha-dairy"
+    },
+    {
+      "slug": "drywall",
+      "name": "Drywall Installation",
+      "image": "793628_958766",
+      "body": "We hang board on walls and ceilings, including window returns, stairwells and vaulted ceilings. For repairs, we check where sound board ends and how the patch will meet the existing finish.",
+      "tip": "Include the room dimensions, ceiling height and photos of any openings or damaged sections.",
+      "project": "cote-des-neiges"
+    },
+    {
+      "slug": "taping",
+      "name": "Taping & Finishing",
+      "image": "110334_544549",
+      "body": "We set corner bead, tape seams and apply joint compound in stages. After sanding, we check transitions around windows, ceilings and corners before handing the room over for paint.",
+      "tip": "Tell us if the board is already installed and whether you need sanding, primer or a painted finish.",
+      "project": "courtwood-crescent"
+    },
+    {
+      "slug": "wood-stud-framing",
+      "name": "Wood Stud Framing",
+      "image": "774322_325498",
+      "body": "We frame rooms, closets, bulkheads and openings for basements, additions and custom homes. We can also extend existing framing when a renovation changes the layout.",
+      "tip": "Share a sketch showing the new walls, door openings and anything you want to mount.",
+      "project": "brownlee-road"
+    },
+    {
+      "slug": "insulation",
+      "name": "Insulation",
+      "image": "398505_479408",
+      "body": "We fit insulation between studs and joists before the board goes on. We review the wall or ceiling assembly with you, including any specified thermal, acoustic or fire requirements.",
+      "tip": "Send the plans or specifications and note which walls face outdoors or an unheated space.",
+      "project": "belford-crescent"
+    },
+    {
+      "slug": "soundproofing",
+      "name": "Soundproofing",
+      "image": "398001_34323",
+      "body": "Noise can travel through framing, wall cavities and small gaps. Depending on the plans, we can combine acoustic insulation, resilient channel and additional drywall layers between living spaces.",
+      "tip": "Tell us what you hear, which rooms share a wall or ceiling, and whether the framing is exposed.",
+      "project": "templeton-avenue"
+    },
+    {
+      "slug": "prime-and-paint",
+      "name": "Primer & Painting",
+      "image": "234962_335747",
+      "body": "We can take a sanded surface through primer and paint. We check the wall under the room’s light, address small imperfections and finish the ceilings and walls in your chosen colours.",
+      "tip": "Include the rooms, paint colours and whether you want ceilings and trim included.",
+      "project": "iona-street"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "kawartha-dairy",
+      "name": "Kawartha Dairy",
+      "area": "Ottawa • Carling Avenue",
+      "category": "commercial",
+      "body": "This former drive-through became an ice cream shop. Our crew replaced the suspended ceiling, rebuilt the damaged bulkhead and finished the new and existing drywall for paint.",
+      "source": "https://photos.app.goo.gl/jtKysUbNaPPLJSHJ9",
+      "cover": "036.webp"
+    },
+    {
+      "slug": "brownlee-road",
+      "name": "Brownlee Road",
+      "area": "Richmond",
+      "category": "residential",
+      "body": "After the bungalow was gutted, new bedrooms, bathrooms and closets changed the floor plan. We installed the drywall and finished the joints through the final sanding.",
+      "source": "https://photos.app.goo.gl/h3vbz9JrLhmKvY6w5",
+      "cover": "001.webp"
+    },
+    {
+      "slug": "cote-des-neiges",
+      "name": "95 Côte-des-Neiges Road",
+      "area": "Ottawa",
+      "category": "residential",
+      "body": "The kitchen and dining room share a stepped tray ceiling in this 3,400-square-foot custom home. The work included columns, window returns and a vaulted living room ceiling, from framing through sanding.",
+      "source": "https://photos.app.goo.gl/FcCV13ZsgsYVARBH8",
+      "cover": "021.webp"
+    },
+    {
+      "slug": "carmella-crescent",
+      "name": "702 & 704 Carmella Crescent",
+      "area": "Ottawa",
+      "category": "residential",
+      "body": "Curved stairwell walls connect the floors of this semi-detached home. We shaped the board around the stairs, installed two layers of drywall along the shared wall and sanded the finished joints.",
+      "source": "https://photos.app.goo.gl/QbqSsx8Zuada2Ght8",
+      "cover": "007.webp"
+    },
+    {
+      "slug": "iona-street",
+      "name": "209 Iona Street",
+      "area": "Ottawa",
+      "category": "residential",
+      "body": "Our crew followed the slope of the vaulted stairwell, finished the drywall, sealed the trim and applied primer and paint throughout the home.",
+      "source": "https://photos.app.goo.gl/yAoueEjz513kwKKD7",
+      "cover": "175.webp"
+    },
+    {
+      "slug": "belford-crescent",
+      "name": "215 & 217 Belford Crescent",
+      "area": "Ottawa",
+      "category": "residential",
+      "body": "A vaulted top floor opens up each half of this semi-detached build. We installed resilient channel and two layers of board along the dividing wall, then taped, sanded and primed.",
+      "source": "https://photos.app.goo.gl/qJYG51EbaduH1Dmx7",
+      "cover": "041.webp"
+    },
+    {
+      "slug": "wesley-avenue",
+      "name": "119 Wesley Avenue",
+      "area": "Ottawa",
+      "category": "residential",
+      "body": "The front entry opens to a tall, vaulted ceiling. We installed and finished the board across the walls and ceiling, including the high inside corners above the entrance.",
+      "source": "https://photos.app.goo.gl/bKKFq82fm2pVYxUGA",
+      "cover": "001.webp"
+    },
+    {
+      "slug": "templeton-avenue",
+      "name": "82A & 82B Templeton Avenue",
+      "area": "Ottawa",
+      "category": "residential",
+      "body": "This 4,215-square-foot build has upper and lower units across three levels. The crew installed resilient channel and drywall and finished the joints through sanding.",
+      "source": "https://photos.app.goo.gl/EZzbUBXbwuyF2k1q7",
+      "cover": "001.webp"
+    },
+    {
+      "slug": "tanger-outlets",
+      "name": "Nike at Tanger Outlets",
+      "area": "Kanata",
+      "category": "commercial",
+      "body": "The Nike fit-out was part of our work at Tanger Outlets. C&C also installed and finished drywall for the Reebok, American Eagle, Puma, Adidas, Watch Station and Fossil shops.",
+      "source": "https://photos.app.goo.gl/QNEdfPjoLHWYiYP13",
+      "cover": "100.webp"
+    },
+    {
+      "slug": "kemptville-landing",
+      "name": "Kemptville Landing",
+      "area": "Kemptville",
+      "category": "commercial",
+      "body": "Our scope for one of the apartment buildings extended from hanging board to painting. The gallery follows work across individual suites and shared spaces.",
+      "source": "https://photos.app.goo.gl/k2EbeY14wrs9fP31A",
+      "cover": "096.webp"
+    },
+    {
+      "slug": "strathmere-spa",
+      "name": "Strathmere Spa",
+      "area": "North Gower",
+      "category": "commercial",
+      "body": "The spa needed clean transitions where new ceilings meet the walls. Our crew installed the drywall, taped the seams and sanded the surfaces for finishing.",
+      "source": "https://photos.app.goo.gl/uTacZjuIiyPgUw102",
+      "cover": "146.webp"
+    },
+    {
+      "slug": "cash4you",
+      "name": "Cash 4 You",
+      "area": "Ottawa • Merivale Road",
+      "category": "commercial",
+      "body": "These photos follow the renovation at 1600 Merivale Road. We also worked on the company’s Bank Street and Hazeldean Road branches.",
+      "source": "https://photos.google.com/share/AF1QipN1xA9zApkk6zcX-1MzqHZF-unvOUBg0NreS2V66nwn2Ewi265mp-X5RXRLSjAsAA?key=SnJ4aG11eFdhY2JWVE9aUVFoWkdUZkpPVmRQMmN3",
+      "cover": "017.webp"
+    },
+    {
+      "slug": "courtwood-crescent",
+      "name": "1745 Courtwood Crescent",
+      "area": "Ottawa",
+      "category": "commercial",
+      "body": "For a new office, our installers used tear-away bead where the drywall meets the metal tracks. The detail gives each opening a clean edge without a separate trim piece.",
+      "source": "https://photos.app.goo.gl/Pt53w4NXFvCnXkZx7",
+      "cover": "033.webp"
+    },
+    {
+      "slug": "bentley-bayshore",
+      "name": "Bentley at Bayshore",
+      "area": "Ottawa • Bayshore",
+      "category": "commercial",
+      "body": "This retail renovation included new wallboard and joint finishing throughout the store. Our crew took the space from installation through final sanding.",
+      "source": "https://photos.app.goo.gl/M4fcBHJ7ShbspsP59",
+      "cover": "008.webp"
+    },
+    {
+      "slug": "merivale-road",
+      "name": "2979 Merivale Road",
+      "area": "Ottawa",
+      "category": "residential",
+      "cover": "003.webp",
+      "body": "This custom build has separate upper and lower units. Our team framed the tray ceiling and installed resilient channel and double drywall between the units.",
+      "source": "https://www.ccdrywallottawa.com/residential",
+      "legacy": [
+        "352856_66388",
+        "774322_325498",
+        "111633_438220",
+        "128184_861015",
+        "171861_707424",
+        "980234_87650",
+        "838766_585955"
+      ]
+    },
+    {
+      "slug": "38-cote-des-neiges",
+      "name": "38 Côte-des-Neiges Road",
+      "area": "Ottawa",
+      "category": "residential",
+      "cover": "002.webp",
+      "body": "Compare the exposed wall framing with the finished room after boarding and joint finishing.",
+      "source": "https://www.ccdrywallottawa.com/residential",
+      "legacy": ["500953_36536", "365998_250241"]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "title": "Drywall Contractor in Ottawa | C&C Drywall",
+      "heading": "Done right. On time. On budget.",
+      "intro": "Ottawa drywall installation, framing, taping and painting for homes and commercial spaces. Explore local projects and request a free online quote."
+    },
+    {
+      "slug": "our-services",
+      "title": "Drywall Services in Ottawa",
+      "heading": "From framing to finish.",
+      "intro": "Choose the work you need, from a single repair to framing, boarding, taping and painting a new space."
+    },
+    {
+      "slug": "residential",
+      "title": "Residential Drywall & Custom Homes in Ottawa",
+      "heading": "Residential drywall.",
+      "intro": "Explore custom homes, vaulted ceilings, basement renovations and shared walls finished by C&C Drywall across Ottawa and the Valley."
+    },
+    {
+      "slug": "commercial",
+      "title": "Commercial Drywall & Steel Framing in Ottawa",
+      "heading": "Commercial drywall.",
+      "intro": "See how our team frames and finishes shops, offices and apartment buildings across Ottawa, Kanata and the surrounding communities."
+    },
+    {
+      "slug": "projects",
+      "title": "Drywall Project Gallery in Ottawa",
+      "heading": "Our work.",
+      "intro": "Browse residential and commercial drywall projects. Open an album to follow the work from early construction to the finished space."
+    },
+    {
+      "slug": "about-us",
+      "title": "About Our Ottawa Drywall Team",
+      "heading": "Over 20 years in the Ottawa Valley.",
+      "intro": "C&C Drywall works with homeowners, builders and business owners on projects ranging from small repairs to commercial fit-outs."
+    },
+    {
+      "slug": "project-contactform",
+      "title": "Free Drywall Quote in Ottawa",
+      "heading": "Get a free quote.",
+      "intro": "Tell us about the work, location and timeline. Your first online estimate is free. We’ll follow up by email or phone to confirm the details."
+    },
+    {
+      "slug": "worker-splashpage",
+      "title": "Work With C&C Drywall in Ottawa",
+      "heading": "Work with us.",
+      "intro": "Tell us about your trade, experience and availability for residential or commercial projects in the Ottawa Valley."
+    },
+    {
+      "slug": "homeowner-tips",
+      "title": "Planning a Drywall Renovation in Ottawa",
+      "heading": "Before the crew arrives.",
+      "intro": "A little preparation helps us estimate the work, protect your belongings and plan around the other trades on site."
+    },
+    {
+      "slug": "faq-about",
+      "title": "Drywall Estimates, Materials & Cleanup FAQ",
+      "heading": "Common questions.",
+      "intro": "Find out how we handle scheduling, materials, site cleanup and changes to your drywall project."
+    },
+    {
+      "slug": "privacy",
+      "title": "Website Privacy Policy",
+      "heading": "Privacy policy.",
+      "intro": "How C&C Drywall handles your contact details, project information and attachments when you use this website."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- Introduce a mobile-friendly homepage with direct quote and call actions, service previews and C&C’s Google reviews.
+- Browse completed projects by category and view local photographs with keyboard and touch controls.
+- Request estimates and ask about trade work by phone or email. Configured sites can also accept online forms and private uploads.
+- Publish homeowner guidance, frequently asked questions and a privacy policy.
+
+### Security
+
+- Verify Turnstile, consent, size, type and file signatures on the server.
+- Use private download links with a seven-day access window and restrict inline scripts to build-generated hashes.
+
+### Technical Changes
+
+- Keep the website clone small by storing photos in a separate repository. A build can use a different Git remote or a local directory.
+- Accept JPEG, PNG and WebP uploads in each project folder. Generate image names, counts, covers and sitemap entries automatically.
+- Prerender service and project pages with stable paths, social metadata, business data and an image sitemap.
+- Run on Pages Free without any R2 binding. Support automatic rebuilds after approved media changes.
+- Configure the bindings, lifecycle rules and email provider in the deployment guide before accepting inquiries.

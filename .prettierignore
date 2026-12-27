@@ -1,0 +1,10 @@
+.angular
+.wrangler
+dist
+public/
+generated-media/
+.media-work-*
+package-lock.json
+src/generated.json
+playwright-report
+test-results

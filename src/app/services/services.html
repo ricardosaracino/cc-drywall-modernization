@@ -1,0 +1,34 @@
+@if (item(); as service) {
+  <section class="wrap section grid gap-10 md:grid-cols-2 items-center">
+    <div>
+      <a href="/our-services" class="link mb-3">← All services</a>
+      <h1>{{ service.name }}</h1>
+      <p class="lead">{{ service.body }}</p>
+      <a class="btn mt-8" [href]="'/project-contactform?service=' + service.slug"
+        >Get a Free Quote ↗</a
+      >
+    </div>
+    <img
+      class="fill max-h-[480px]"
+      [src]="'/site/' + service.image + '.webp'"
+      [alt]="service.name + ' in Ottawa'"
+      width="800"
+      height="580"
+    />
+  </section>
+  <section class="shade section">
+    <div class="wrap">
+      <p class="kicker">Before you request a quote</p>
+      <h2>What to include</h2>
+      <p class="lead">{{ service.tip }}</p>
+      <a class="link mt-4" [href]="'/projects/' + service.project">See a related project →</a>
+    </div>
+  </section>
+} @else {
+  <app-intro [page]="page()" />
+  <section class="section wrap">
+    <app-cards [services]="services" /><a class="btn mt-10" href="/project-contactform"
+      >Get a Free Quote ↗</a
+    >
+  </section>
+}

@@ -1,0 +1,70 @@
+<a class="skip" href="#main">Skip to content</a>
+<header [class.overlay]="home()">
+  <div class="wrap bar flex items-center justify-between">
+    <a href="/" aria-label="C&C Drywall home"
+      ><img class="brand" src="/images/cc-drywall.png" width="675" height="274" alt="C&C Drywall"
+    /></a>
+    <nav #menu id="menu" [class.open]="open()" aria-label="Main">
+      @for (link of links; track link[1]) {
+        <a [href]="link[1]">{{ link[0] }}</a>
+      }
+    </nav>
+    <div class="flex items-center gap-5">
+      <a
+        class="phone flex items-center gap-2"
+        href="tel:+16137901591"
+        aria-label="Call 613-790-1591"
+        ><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M6.5 2H3a1 1 0 0 0-1 1c0 10.5 8.5 19 19 19a1 1 0 0 0 1-1v-3.5a1.6 1.6 0 0 0-1.2-1.6l-4.2-1.1-2.6 2.4a17.5 17.5 0 0 1-7.2-7.2l2.4-2.6-1.1-4.2A1.6 1.6 0 0 0 6.5 2Z"
+          /></svg
+        ><span>613-790-1591</span></a
+      >
+      <a class="btn compact" href="/project-contactform"
+        >Free Quote <span aria-hidden="true">↗</span></a
+      >
+      <button
+        type="button"
+        #menuButton
+        class="menu-button"
+        [attr.aria-expanded]="open()"
+        aria-controls="menu"
+        (click)="toggleMenu()"
+        aria-label="Toggle navigation"
+      >
+        {{ open() ? '×' : '☰' }}
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main"><router-outlet (activate)="activate()" /></main>
+<footer>
+  <div class="wrap">
+    <div class="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="/" aria-label="C&C Drywall home"
+        ><img class="brand" src="/images/cc-drywall.png" alt="C&C Drywall" width="675" height="274"
+      /></a>
+      <div>
+        <strong>Get in touch</strong><a href="tel:+16137901591">613-790-1591</a
+        ><a href="mailto:joe@ccdrywallottawa.com">joe&#64;ccdrywallottawa.com</a
+        ><a href="mailto:josef@ccdrywallottawa.com">josef&#64;ccdrywallottawa.com</a>
+      </div>
+      <div>
+        <strong>Plan your project</strong><a href="/project-contactform">Get a free quote ↗</a
+        ><a href="/homeowner-tips">Homeowner tips</a><a href="/faq-about">Common questions</a>
+      </div>
+      <div>
+        <strong>C&amp;C Drywall</strong><a href="/about-us">About us</a
+        ><a href="/worker-splashpage">Work with us</a><a href="/#reviews">Google reviews</a>
+      </div>
+    </div>
+    <div class="bottom flex flex-wrap gap-5 items-center">
+      <span>© 2026 C&amp;C Drywall</span><a href="/privacy">Privacy policy</a>
+      <div class="flex flex-wrap gap-5 sm:ml-auto">
+        @for (site of socials; track site) {
+          <a [href]="site">{{ ['Instagram', 'Facebook', 'TikTok'][$index] }} ↗</a>
+        }
+      </div>
+    </div>
+  </div>
+</footer>
