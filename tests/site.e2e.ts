@@ -100,7 +100,13 @@ test('footer opens the full homepage About section with contact options', async 
     'href',
     '/projects',
   );
-  await expect(about.getByRole('heading', { name: 'Contact us' })).toBeVisible();
+  const contact = about.getByRole('heading', { name: 'Contact us', level: 3 });
+  await expect(contact).toBeVisible();
+  const subheading = about.locator('.prose h3').last();
+  await expect(contact).toHaveCSS(
+    'font-size',
+    await subheading.evaluate((h) => getComputedStyle(h).fontSize),
+  );
   await expect(about.getByRole('link', { name: '613-790-1591' })).toHaveAttribute(
     'href',
     'tel:+16137901591',
