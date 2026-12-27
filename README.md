@@ -4,11 +4,33 @@ Residential and commercial drywall services, a project gallery and two inquiry p
 
 The site builds 34 static pages and serves its own images and fonts. Visitors can browse 16 project albums, request a quote, ask about trade work or read Google reviews. The homepage follows the first design concept with C&C’s original logo, blue accents and the company’s “Done right. On time. On budget.” slogan.
 
-[Proposal](PROPOSAL.md) · [Technology](TECH_STACK.md) · [Deploy to Cloudflare](DEPLOYMENT.md) · [Style guide](STYLE_GUIDE.md) · [Add photos](https://github.com/ricardosaracino/cc-drywall-media#add-photos) · [Media inventory](https://github.com/ricardosaracino/cc-drywall-media/blob/main/INVENTORY.md) · [Privacy](PRIVACY.md) · [Contributor instructions](AGENTS.md) · [Changes](CHANGES.md)
+[Proposal](PROPOSAL.md) · [Technology](TECH_STACK.md) · [Cloudflare Pages Free](#cloudflare-pages-free) · [Deployment guide](DEPLOYMENT.md) · [Style guide](STYLE_GUIDE.md) · [Add photos](https://github.com/ricardosaracino/cc-drywall-media#add-photos) · [Media inventory](https://github.com/ricardosaracino/cc-drywall-media/blob/main/INVENTORY.md) · [Privacy](PRIVACY.md) · [Contributor instructions](AGENTS.md) · [Changes](CHANGES.md)
 
 ![C&C Drywall homepage with the service menu and quote link](https://raw.githubusercontent.com/ricardosaracino/cc-drywall-media/main/previews/desktop.png)
 
 [View the mobile homepage](https://github.com/ricardosaracino/cc-drywall-media/blob/main/previews/mobile.png)
+
+## Cloudflare Pages Free
+
+[Open Cloudflare Pages setup](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/pages), choose **Import an existing Git repository** and connect GitHub. Select only [ricardosaracino/cc-drywall-modernization](https://github.com/ricardosaracino/cc-drywall-modernization).
+
+If you see **Deploy command** or **Preview command**, you're in the Workers setup. Return to **Workers & Pages** and choose **Pages**. The Pages form asks for a **Build output directory**.
+
+| Setting                          | Value                      |
+| -------------------------------- | -------------------------- |
+| Project name                     | `cc-drywall-modernization` |
+| Production branch                | `main`                     |
+| Framework preset                 | **None**                   |
+| Build command                    | `npm run check`            |
+| Build output directory           | `dist/cc/browser`          |
+| Root directory (advanced)        | Leave blank                |
+| Environment variables (advanced) | Leave blank                |
+
+Click **Save and Deploy**. Once the build succeeds, open the assigned `pages.dev` address. Check the gallery at `/projects` and the quote links at `/project-contactform` before making any DNS changes.
+
+**Photos.** Each build downloads the latest snapshot of [cc-drywall-media](https://github.com/ricardosaracino/cc-drywall-media) from `main` and publishes the optimized images with the site. Visitors load them from the site's domain. After a photo-only update, start a new Pages build or [enable automatic rebuilds](DEPLOYMENT.md#automatic-photo-updates).
+
+**Inquiries.** The free setup uses phone links and opens the visitor's email app. Server-side email delivery and file uploads stay disabled. No R2 bucket or Mailtrap account is required. See the [deployment guide](DEPLOYMENT.md) for verification steps and optional integrations.
 
 ## Run locally
 
