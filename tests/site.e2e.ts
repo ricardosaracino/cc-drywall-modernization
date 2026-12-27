@@ -20,15 +20,32 @@ test('homepage controls, all services, quick answers and automatic reviews', asy
   await expect(hero).toHaveAttribute('src', '/site/818970_264843.webp');
   await page.getByRole('button', { name: 'Previous photo' }).click();
   await expect(hero).toHaveAttribute('src', '/images/finishing.webp');
-  await expect(page.locator('nav a')).toHaveText(['Home', 'Our Work', 'About']);
+  const menu = page.getByRole('navigation', { name: 'Main' });
+  await expect(menu.getByRole('link')).toHaveText([
+    'Home',
+    'Our Work',
+    'Questions',
+    'Reviews',
+    'About',
+  ]);
+  const sections = page.locator('app-home > section[id]');
+  expect(await sections.evaluateAll((items) => items.map((item) => item.id))).toEqual([
+    'services',
+    'work',
+    'faq',
+    'reviews',
+    'about',
+  ]);
   await expect(page.locator('#services .tile')).toHaveText(data.services.map((s) => s.name));
-  await page.locator('#services').getByRole('link', { name: 'Common questions' }).click();
+  await expect(page.locator('#services .section-head a')).toHaveCount(0);
+  await menu.getByRole('link', { name: 'Questions' }).click();
   await expect(page.locator('#faq h2')).toBeInViewport();
   const questions = page.locator('#faq details');
   await expect(questions).toHaveCount(data.faq.length + data.tips.length);
   await questions.first().locator('summary').press('Enter');
   await expect(questions.first().locator('p')).toHaveText(data.faq[0].answer);
-  await page.locator('#reviews iframe').scrollIntoViewIfNeeded();
+  await menu.getByRole('link', { name: 'Reviews' }).click();
+  await expect(page.locator('#reviews h2')).toBeInViewport();
   await expect(page.frameLocator('iframe').getByText('Reviews')).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -72,10 +89,17 @@ test('gallery supports keyboard navigation, wraparound and focus restoration', a
 test('mobile navigation and service selection', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Toggle navigation' }).click();
-  await page.locator('nav').getByRole('link', { name: 'About' }).click();
-  await expect(page.locator('nav')).toBeHidden();
-  await expect(page.locator('#about h2')).toBeInViewport();
+  await page.route('https://widgets.sociablekit.com/**', (r) => r.fulfill({ body: 'Reviews' }));
+  for (const [label, target] of [
+    ['Questions', 'faq'],
+    ['Reviews', 'reviews'],
+    ['About', 'about'],
+  ]) {
+    await page.getByRole('button', { name: 'Toggle navigation' }).click();
+    await page.locator('nav').getByRole('link', { name: label }).click();
+    await expect(page.locator('nav')).toBeHidden();
+    await expect(page.locator('#' + target + ' h2')).toBeInViewport();
+  }
   await page.getByText('Taping & Finishing', { exact: true }).click();
   await page.getByText('Get a Free Quote', { exact: false }).first().click();
   await expect(page.getByRole('checkbox', { name: 'Taping & Finishing' })).toBeChecked();

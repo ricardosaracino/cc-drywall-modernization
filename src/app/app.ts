@@ -17,6 +17,8 @@ export class App {
   readonly links = [
     ['Home', '/'],
     ['Our Work', '/projects'],
+    ['Questions', '/#faq'],
+    ['Reviews', '/#reviews'],
     ['About', '/#about'],
   ];
   private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');

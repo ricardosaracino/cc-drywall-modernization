@@ -51,11 +51,10 @@
       <p class="kicker">Our services</p>
       <h2>From framing to finish.</h2>
     </div>
-    <a class="link" href="#faq">Common questions <span aria-hidden="true">↓</span></a>
   </div>
   <app-cards [services]="services" />
 </section>
-<section class="section shade">
+<section id="work" class="section shade">
   <div class="wrap">
     <div class="section-head">
       <div>
@@ -67,27 +66,19 @@
     <app-cards [projects]="featured" />
   </div>
 </section>
-<section id="about" class="wrap section grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-  <div>
-    <p class="kicker">About C&amp;C Drywall</p>
-    <h2>One crew from framing to paint.</h2>
-    <p class="lead">
-      We work with homeowners, builders and businesses across Ottawa and the Valley. We frame
-      basement walls, finish custom homes and fit out shops and offices.
-    </p>
-    <p class="lead">
-      We walk through your plans with you, agree on the finish and put the work and timeline in your
-      estimate. If the plans change, we review the cost and timing with you first.
-    </p>
+<section id="faq" class="section">
+  <div class="wrap grid gap-7 lg:grid-cols-[2fr_3fr]">
+    <div>
+      <p class="kicker">Plan your project</p>
+      <h2>Common questions</h2>
+      <p class="lead">
+        For a project estimate, tell us where the work is, when you want to start and which services
+        you need.
+      </p>
+      <a class="btn mt-6" href="/project-contactform">Contact us ↗</a>
+    </div>
+    <app-questions />
   </div>
-  <img
-    class="w-full aspect-[3/2] object-cover"
-    src="/site/725070_314039.webp"
-    alt="Finished walls and glass partitions at Kemptville Landing"
-    width="1600"
-    height="1200"
-    loading="lazy"
-  />
 </section>
 <section id="reviews" class="wrap border-t border-[var(--line)] section">
   <div class="section-head">
@@ -112,17 +103,27 @@
     height="640"
   ></iframe>
 </section>
-<section id="faq" class="shade section">
-  <div class="wrap grid gap-7 lg:grid-cols-[2fr_3fr]">
+<section id="about" class="section shade">
+  <div class="wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
     <div>
-      <p class="kicker">Plan your project</p>
-      <h2>Common questions</h2>
+      <p class="kicker">About C&amp;C Drywall</p>
+      <h2>One crew from framing to paint.</h2>
       <p class="lead">
-        For a project estimate, tell us where the work is, when you want to start and which services
-        you need.
+        We work with homeowners, builders and businesses across Ottawa and the Valley. We frame
+        basement walls, finish custom homes and fit out shops and offices.
       </p>
-      <a class="btn mt-6" href="/project-contactform">Contact us ↗</a>
+      <p class="lead">
+        We walk through your plans with you, agree on the finish and put the work and timeline in
+        your estimate. If the plans change, we review the cost and timing with you first.
+      </p>
     </div>
-    <app-questions />
+    <img
+      class="w-full aspect-[3/2] object-cover"
+      src="/site/725070_314039.webp"
+      alt="Finished walls and glass partitions at Kemptville Landing"
+      width="1600"
+      height="1200"
+      loading="lazy"
+    />
   </div>
 </section>

@@ -11,7 +11,7 @@
 
 ### Improved
 
-- Find all seven services, company information, homeowner tips and common questions on the homepage. Use Home, Our Work and About to navigate.
+- Find all seven services and featured projects on the homepage. Jump directly to questions, reviews or company information from the main menu.
 - See the framing crew on the second slide and read Google reviews without an extra click.
 - Show sharper project covers and larger photo previews in every album.
 
