@@ -25,11 +25,11 @@ The source of truth is [src/styles.scss](src/styles.scss). Use a shared token wh
 - Use one H1 on each page. Keep section headings short, use blue uppercase kickers for context and preserve the original wordmark without retyping it.
 - Use the shared `.wrap` and `.section` classes. The desktop content width is 92.5%, capped at 1,584px. On phones use 90%. Use the shared gap and section variables and 4px increments within components.
 - Above 900px, arrange the seven service photographs in rows of three and four. At smaller widths, lead with one wide photo and pair the remaining services. Project cards use three columns on desktop, two on tablets and one at 620px or below. Individual project galleries use two to four columns.
-- Keep controls in reading order. At compact widths, move the primary navigation into a menu. Keep the phone and quote actions in the header.
+- Keep controls in reading order. At compact widths, move the primary navigation into a menu. Keep the phone and labelled social icons visible in the header.
 
 ## Components and content
 
-- Reuse `.btn` for a filled action, `.compact` for the header, `.ghost` on dark photos, `.link` on light surfaces and `.circle` for photo controls. Preserve the visible label in the accessible name.
+- Reuse `.btn` for a filled action, `.social` for header profile links, `.ghost` on dark photos, `.link` on light surfaces and `.circle` for photo controls. Preserve the visible label in the accessible name.
 - Use real project photographs in galleries. Crop grid previews with object-fit cover and display full photographs with contain. Keep dark overlays under white captions. Check contrast on every slide.
 - Slides advance on request. Support keyboard operation and Escape, restore focus when closing the gallery, respect reduced motion, and verify touch targets on small phones.
 - Use Canadian English. Explain the job, scope and finish. Include a neighbourhood or project name when relevant. Avoid unsupported superlatives, review counts and delivery promises.

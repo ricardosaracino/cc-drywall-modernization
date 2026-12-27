@@ -25,6 +25,7 @@ test('homepage controls, all services, quick answers and automatic reviews', asy
     'Home',
     'Our Work',
     'Questions',
+    'Tips',
     'Reviews',
     'About',
   ]);
@@ -33,6 +34,7 @@ test('homepage controls, all services, quick answers and automatic reviews', asy
     'services',
     'work',
     'faq',
+    'tips',
     'reviews',
     'about',
   ]);
@@ -41,14 +43,45 @@ test('homepage controls, all services, quick answers and automatic reviews', asy
   await menu.getByRole('link', { name: 'Questions' }).click();
   await expect(page.locator('#faq h2')).toBeInViewport();
   const questions = page.locator('#faq details');
-  await expect(questions).toHaveCount(data.faq.length + data.tips.length);
+  await expect(questions).toHaveCount(data.faq.length);
   await questions.first().locator('summary').press('Enter');
   await expect(questions.first().locator('p')).toHaveText(data.faq[0].answer);
+  await menu.getByRole('link', { name: 'Tips' }).click();
+  await expect(page.getByRole('heading', { name: 'Homeowner tips' })).toBeInViewport();
+  await expect(page.locator('#tips h3')).toHaveText(data.tips.map((tip) => tip.title));
+  await expect(page.locator('#tips li p')).toHaveText(data.tips.map((tip) => tip.answer));
   await menu.getByRole('link', { name: 'Reviews' }).click();
   await expect(page.locator('#reviews h2')).toBeInViewport();
   await expect(page.frameLocator('iframe').getByText('Reviews')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('header social links stay visible beside the phone on desktop and mobile', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const header = page.getByRole('banner');
+  await expect(header.locator('a[href="/project-contactform"]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Get a Free Quote', exact: true })).toHaveAttribute(
+    'href',
+    '/project-contactform',
+  );
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const phone = header.getByRole('link', { name: 'Call 613-790-1591' });
+    await expect(phone).toBeInViewport();
+    await phone.focus();
+    for (const name of ['Instagram', 'Facebook', 'TikTok']) {
+      const link = header.getByRole('link', { name: 'C&C Drywall on ' + name });
+      const footerLink = page.getByRole('contentinfo').getByRole('link', { name });
+      await expect(link).toHaveAttribute('href', (await footerLink.getAttribute('href'))!);
+      await expect(link.locator('svg')).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+    }
+  }
+});
+
 for (const scale of [1, 2]) {
   test(`commercial cards use the right cover at ${scale}x`, async ({ browser }) => {
     const page = await browser.newPage({ deviceScaleFactor: scale });
@@ -92,6 +125,7 @@ test('mobile navigation and service selection', async ({ page }) => {
   await page.route('https://widgets.sociablekit.com/**', (r) => r.fulfill({ body: 'Reviews' }));
   for (const [label, target] of [
     ['Questions', 'faq'],
+    ['Tips', 'tips'],
     ['Reviews', 'reviews'],
     ['About', 'about'],
   ]) {

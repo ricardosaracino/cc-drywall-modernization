@@ -2,7 +2,7 @@
 
 Residential and commercial drywall services, a project gallery and two inquiry pages for Ottawa and the surrounding Valley.
 
-The homepage brings together all seven services, featured projects, common questions, Google reviews and company information. The site builds 34 static pages and serves its own images and fonts. Visitors can browse 16 project albums, request a quote, ask about trade work or read Google reviews. The homepage follows the first design concept with C&C’s original logo, blue accents and the company’s “Done right. On time. On budget.” slogan.
+The homepage brings together all seven services, featured projects, common questions, homeowner tips, Google reviews and company information. The site builds 34 static pages and serves its own images and fonts. Visitors can browse 16 project albums, request a quote, ask about trade work or read Google reviews. The homepage follows the first design concept with C&C’s original logo, blue accents and the company’s “Done right. On time. On budget.” slogan.
 
 [Proposal](PROPOSAL.md) · [Technology](TECH_STACK.md) · [Cloudflare Pages Free](#cloudflare-pages-free) · [Deployment guide](DEPLOYMENT.md) · [Style guide](STYLE_GUIDE.md) · [Add photos](https://github.com/ricardosaracino/cc-drywall-media#add-photos) · [Media inventory](https://github.com/ricardosaracino/cc-drywall-media/blob/main/INVENTORY.md) · [Privacy](PRIVACY.md) · [Contributor instructions](AGENTS.md) · [Changes](CHANGES.md)
 

@@ -77,10 +77,24 @@
       </p>
       <a class="btn mt-6" href="/project-contactform">Contact us ↗</a>
     </div>
-    <app-questions />
+    <app-questions [questions]="faq" />
   </div>
 </section>
-<section id="reviews" class="wrap border-t border-[var(--line)] section">
+<section id="tips" class="section shade" aria-labelledby="tips-heading">
+  <div class="wrap">
+    <p class="kicker">Before the crew arrives</p>
+    <h2 id="tips-heading">Homeowner tips</h2>
+    <ul class="mt-8 grid gap-7 lg:grid-cols-3 lg:gap-12">
+      @for (tip of tips; track tip.title) {
+        <li class="prose border-t border-[var(--line)] pt-5">
+          <h3>{{ tip.title }}</h3>
+          <p class="mt-3">{{ tip.answer }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+<section id="reviews" class="wrap section">
   <div class="section-head">
     <div>
       <p class="kicker">Client feedback</p>

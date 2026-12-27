@@ -9,7 +9,7 @@
         <a [href]="link[1]" (click)="open.set(false)">{{ link[0] }}</a>
       }
     </nav>
-    <div class="flex items-center gap-5">
+    <div class="flex items-center">
       <a
         class="phone flex items-center gap-2"
         href="tel:+16137901591"
@@ -20,9 +20,31 @@
           /></svg
         ><span>613-790-1591</span></a
       >
-      <a class="btn compact" href="/project-contactform"
-        >Free Quote <span aria-hidden="true">↗</span></a
-      >
+      @for (site of socials; track site.url) {
+        <a class="social" [href]="site.url" [attr.aria-label]="'C&C Drywall on ' + site.name">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            @switch (site.name) {
+              @case ('Instagram') {
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="6" />
+                  <circle cx="12" cy="12" r="4.6" />
+                </g>
+                <circle cx="18" cy="6" r="1.3" />
+              }
+              @case ('Facebook') {
+                <path
+                  d="M23 12a11 11 0 1 0-12.72 10.87v-7.69H7.5V12h2.78V9.58c0-2.76 1.64-4.28 4.15-4.28 1.2 0 2.47.22 2.47.22v2.71h-1.39c-1.36 0-1.79.85-1.79 1.72V12h3.05l-.49 3.18h-2.56v7.69A11 11 0 0 0 23 12Z"
+                />
+              }
+              @case ('TikTok') {
+                <path
+                  d="M13 1h3.8a5.7 5.7 0 0 0 5.7 5.7v3.8a9.45 9.45 0 0 1-5.7-1.9v7.1a7.25 7.25 0 1 1-6.1-7.16v3.94a3.45 3.45 0 1 0 2.3 3.22Z"
+                />
+              }
+            }
+          </svg>
+        </a>
+      }
       <button
         type="button"
         #menuButton
@@ -62,8 +84,8 @@
     <div class="bottom flex flex-wrap gap-5 items-center">
       <span>© 2026 C&amp;C Drywall</span><a href="/privacy">Privacy policy</a>
       <div class="flex flex-wrap gap-5 sm:ml-auto">
-        @for (site of socials; track site) {
-          <a [href]="site">{{ ['Instagram', 'Facebook', 'TikTok'][$index] }} ↗</a>
+        @for (site of socials; track site.url) {
+          <a [href]="site.url">{{ site.name }} ↗</a>
         }
       </div>
     </div>

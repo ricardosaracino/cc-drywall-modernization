@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { services } from '../../content.json';
+import { faq, services, tips } from '../../content.json';
 import { projects } from '../../generated.json';
 import { Cards } from '../shared/cards';
 import { Questions } from '../shared/questions';
@@ -12,6 +12,8 @@ import { Questions } from '../shared/questions';
 })
 export class Home {
   readonly services = services;
+  readonly faq = faq;
+  readonly tips = tips;
   readonly featured = [projects[0], projects[2], projects[8]];
   readonly slides = [
     '/images/finishing.webp',

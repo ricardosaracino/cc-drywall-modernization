@@ -18,6 +18,7 @@ export class App {
     ['Home', '/'],
     ['Our Work', '/projects'],
     ['Questions', '/#faq'],
+    ['Tips', '/#tips'],
     ['Reviews', '/#reviews'],
     ['About', '/#about'],
   ];

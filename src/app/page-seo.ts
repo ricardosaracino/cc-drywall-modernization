@@ -12,10 +12,10 @@ export function photo(project: Project, index: number, variant?: 'covers' | 'thu
   return folder + project.files[index] + (variant === 'thumbs' ? '?v=2' : '');
 }
 export const socials = [
-  'https://www.instagram.com/ccdrywallottawa/',
-  'https://www.facebook.com/ccdrywallottawa',
-  'https://www.tiktok.com/@cc_drywall_ottawa',
-];
+  { name: 'Instagram', url: 'https://www.instagram.com/ccdrywallottawa/' },
+  { name: 'Facebook', url: 'https://www.facebook.com/ccdrywallottawa' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@cc_drywall_ottawa' },
+] as const;
 @Injectable({ providedIn: 'root' })
 export class PageSeo {
   private readonly doc = inject(DOCUMENT);
@@ -63,7 +63,7 @@ export class PageSeo {
       email: 'joe@ccdrywallottawa.com',
       logo: origin + '/images/cc-drywall.png',
       areaServed: ['Ottawa', 'Ottawa Valley', 'Kanata', 'Kemptville'],
-      sameAs: socials,
+      sameAs: socials.map((site) => site.url),
     };
     const schema = this.doc.createElement('script');
     schema.type = 'application/ld+json';
