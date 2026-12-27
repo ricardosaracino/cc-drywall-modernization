@@ -13,6 +13,7 @@
 
 - Find all seven services and featured projects on the homepage. Jump directly to questions, homeowner tips, reviews or company information from the main menu.
 - Reach C&C Drywall on Instagram, Facebook and TikTok from the header. The free quote button remains on the homepage.
+- Read how C&C plans and completes a job on the homepage. The footer’s About us link leads to the full story and a prominent Contact us section.
 - See the framing crew on the second slide and read Google reviews without an extra click.
 - Show sharper project covers and larger photo previews in every album.
 

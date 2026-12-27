@@ -18,28 +18,16 @@
         }
       }
       @default {
-        <h2>One crew from framing to paint</h2>
-        <p>
-          In a home, that might mean shaping the curve of a stairwell or keeping a basement
-          comfortable for two households. In a shop, it might mean fitting new walls around an
-          existing ceiling grid before opening day.
-        </p>
-        <h2>How we plan the work</h2>
-        <p>
-          We review your plans, walk through the scope and agree on what you want handed over to the
-          next trade. Your estimate sets out the work and its expected timeline. If the scope
-          changes, we document it with you.
-        </p>
+        @for (section of about; track section.title) {
+          <h2>{{ section.title }}</h2>
+          <p>{{ section.body }}</p>
+        }
         <a class="link mt-5" href="/projects">Explore our work →</a>
       }
     }
   </div>
   <aside>
     <h2>Contact us</h2>
-    <a class="link mt-4" href="tel:+16137901591">613-790-1591</a><br /><a
-      class="link"
-      href="mailto:joe@ccdrywallottawa.com"
-      >joe&#64;ccdrywallottawa.com</a
-    ><br /><a class="btn mt-5" href="/project-contactform">Get a Free Quote ↗</a>
+    <app-contact-links class="mt-4 flex flex-col items-start gap-5" />
   </aside>
 </div>

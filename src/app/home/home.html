@@ -117,27 +117,37 @@
     height="640"
   ></iframe>
 </section>
-<section id="about" class="section shade">
-  <div class="wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-    <div>
-      <p class="kicker">About C&amp;C Drywall</p>
-      <h2>One crew from framing to paint.</h2>
-      <p class="lead">
-        We work with homeowners, builders and businesses across Ottawa and the Valley. We frame
-        basement walls, finish custom homes and fit out shops and offices.
-      </p>
-      <p class="lead">
-        We walk through your plans with you, agree on the finish and put the work and timeline in
-        your estimate. If the plans change, we review the cost and timing with you first.
-      </p>
+<section id="about" class="section shade" aria-labelledby="about-heading">
+  <div class="wrap">
+    <div class="grid gap-8 lg:grid-cols-[6fr_5fr] lg:gap-16">
+      <div>
+        <p class="kicker">About C&amp;C Drywall</p>
+        <h2 id="about-heading">{{ aboutPage.heading }}</h2>
+        <p class="lead">{{ aboutPage.intro }}</p>
+        @for (section of about; track section.title) {
+          <div class="prose mt-7">
+            <h3>{{ section.title }}</h3>
+            <p class="mt-3">{{ section.body }}</p>
+          </div>
+        }
+        <a class="link mt-5" href="/projects">Explore our work →</a>
+      </div>
+      <img
+        class="w-full aspect-[3/2] object-cover lg:h-full lg:min-h-0"
+        src="/site/725070_314039.webp"
+        alt="Finished walls and glass partitions at Kemptville Landing"
+        width="1600"
+        height="1200"
+        loading="lazy"
+      />
     </div>
-    <img
-      class="w-full aspect-[3/2] object-cover"
-      src="/site/725070_314039.webp"
-      alt="Finished walls and glass partitions at Kemptville Landing"
-      width="1600"
-      height="1200"
-      loading="lazy"
-    />
+    <div
+      class="mt-10 flex flex-col gap-5 border-t border-[var(--line)] pt-10 lg:flex-row lg:items-center lg:justify-between"
+    >
+      <h3 class="display">Contact us</h3>
+      <app-contact-links
+        class="flex flex-col items-start gap-5 md:flex-row md:items-center md:gap-12"
+      />
+    </div>
   </div>
 </section>

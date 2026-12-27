@@ -157,7 +157,8 @@ h3 {
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-h1 {
+h1,
+.display {
   font-size: clamp(2.8rem, 5.7vw, 6.5rem);
 }
 h2 {

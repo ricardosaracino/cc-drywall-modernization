@@ -62,10 +62,9 @@ test('header social links stay visible beside the phone on desktop and mobile', 
   await page.goto('/');
   const header = page.getByRole('banner');
   await expect(header.locator('a[href="/project-contactform"]')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Get a Free Quote', exact: true })).toHaveAttribute(
-    'href',
-    '/project-contactform',
-  );
+  await expect(
+    page.locator('.hero').getByRole('link', { name: 'Get a Free Quote' }),
+  ).toHaveAttribute('href', '/project-contactform');
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 800 });
     const phone = header.getByRole('link', { name: 'Call 613-790-1591' });
@@ -80,6 +79,38 @@ test('header social links stay visible beside the phone on desktop and mobile', 
       await expect(link).toBeFocused();
     }
   }
+});
+
+test('footer opens the full homepage About section with contact options', async ({ page }) => {
+  await page.route('https://widgets.sociablekit.com/**', (r) => r.fulfill({ body: 'Reviews' }));
+  await page.goto('/about-us');
+  const heading = await page.locator('h1').innerText();
+  const intro = await page.locator('.intro .lead').innerText();
+  const titles = await page.locator('.prose h2').allInnerTexts();
+  const paragraphs = await page.locator('.prose p').allInnerTexts();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'About us' }).click();
+  await expect(page).toHaveURL('/#about');
+  const about = page.locator('#about');
+  await expect(about.locator('h2')).toBeInViewport();
+  await expect(about.locator('h2')).toHaveText(heading);
+  await expect(about.locator('.lead')).toHaveText(intro);
+  await expect(about.locator('.prose h3')).toHaveText(titles);
+  await expect(about.locator('.prose p')).toHaveText(paragraphs);
+  await expect(about.getByRole('link', { name: 'Explore our work' })).toHaveAttribute(
+    'href',
+    '/projects',
+  );
+  await expect(about.getByRole('heading', { name: 'Contact us' })).toBeVisible();
+  await expect(about.getByRole('link', { name: '613-790-1591' })).toHaveAttribute(
+    'href',
+    'tel:+16137901591',
+  );
+  await expect(about.getByRole('link', { name: 'joe@ccdrywallottawa.com' })).toHaveAttribute(
+    'href',
+    'mailto:joe@ccdrywallottawa.com',
+  );
+  await about.getByRole('link', { name: 'Get a Free Quote' }).click();
+  await expect(page).toHaveURL('/project-contactform');
 });
 
 for (const scale of [1, 2]) {

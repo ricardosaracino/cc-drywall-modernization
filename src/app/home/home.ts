@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { faq, services, tips } from '../../content.json';
+import { about, faq, pages, services, tips } from '../../content.json';
 import { projects } from '../../generated.json';
 import { Cards } from '../shared/cards';
+import { ContactLinks } from '../shared/contact-links';
 import { Questions } from '../shared/questions';
 
 @Component({
   selector: 'app-home',
-  imports: [Cards, Questions],
+  imports: [Cards, ContactLinks, Questions],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -14,6 +15,8 @@ export class Home {
   readonly services = services;
   readonly faq = faq;
   readonly tips = tips;
+  readonly aboutPage = pages.find((page) => page.slug === 'about-us')!;
+  readonly about = about;
   readonly featured = [projects[0], projects[2], projects[8]];
   readonly slides = [
     '/images/finishing.webp',
