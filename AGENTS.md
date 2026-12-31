@@ -2,7 +2,7 @@
 
 ## Start here
 
-[README](README.md) · [Privacy policy](PRIVACY.md) · [License](LICENSE) · [Changelog](CHANGES.md)
+[README](README.md) · [Privacy policy](PRIVACY.md) · [License](LICENSE) · [Changelog](CHANGES.md) · [Handoffs](handoffs/README.md)
 
 Run `git status --short` and review the relevant diff before editing. Preserve unrelated changes.
 
@@ -15,9 +15,32 @@ Run `git status --short` and review the relevant diff before editing. Preserve u
 Adapted from [Snap Copy Web](https://github.com/ricardosaracino/snap-copy-web/blob/main/AGENTS.md).
 These instructions apply throughout this repository.
 
+## Git permissions
+
+- Leave edits unstaged for review by default. A request to commit authorizes staging and committing the requested work. A request to push also authorizes the necessary commit and a normal push to the requested branch, including `main` when specified.
+- Apply permission only to the repositories and changes in the current request. For a multi-project request, check each repository separately. Preserve unrelated staged, unstaged and untracked work.
+- Review the diff, run applicable checks and verify the destination before pushing. If the remote advances, inspect the new commits and revalidate the combined result. Verify the remote commit and report CI failures or pending checks.
+- Get separate explicit authorization for history rewrites, force pushes, tags, releases, signing, store submissions and deployments. A Git push alone grants none of these permissions.
+
+## Handoff lifecycle
+
+Use the [handoff index](handoffs/README.md) as the source of status. Read the relevant brief and check the current branch before resuming work. Keep one row per brief and update it in the same change as the work.
+
+- **Planned** records a proposal. **In progress** means work has started. **Blocked** names the dependency and what would unblock it.
+- **Partial** separates working behaviour from outstanding scope. **Implemented** requires a link to the implementation or delivered document and verification evidence. Record release status separately.
+- **Archived** retains the history of a retired or superseded item. Link its replacement or explain why it ended. Reopen the existing item if work resumes.
+
+For a new brief, use `handoffs/<topic>.md`. Record the goal, owning component, current behaviour, remaining work, relevant files, checks and results, and the next concrete action. Keep secrets and personal data out of examples. Use the existing guide directly when it already covers the topic.
+
+## Continuous integration
+
+[CI](.github/workflows/verify.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. Run `python .github/check_docs.py` from the repository root with Python 3.10 or newer to check local file links, JSON examples and handoff coverage.
+
+Use the Node.js version in `.nvmrc`. Run `npm ci`, `npm run check`, `npx playwright install --with-deps chromium` and `npm run test:e2e`. Check the local Pages preview without publishing it.
+
 ## Project scope
 
-- Work in `cc-drywall-modernization` only. Preserve unrelated edits and inspect the current Git state first.
+- Work in `cc-drywall-modernization` unless the request explicitly includes other repositories. Preserve unrelated edits and inspect the current Git state first.
 - Limit work to the user's current request. A technical question calls for an answer and read-only investigation. Wait for a request to change files.
 - A request to publish code to GitHub does not authorize changing DNS, contacting customers, publishing a release or deploying to the customer's production site.
 - Keep the README architecture, proposal and deployment runbook consistent with changes to the stack, paths, dependencies and environment.
@@ -117,7 +140,6 @@ In the final response, briefly report which checks passed, failed, or could not 
 
 ## Commit messages
 
-- By default leave changes uncommitted for manual review. Only commit or push on an explicit user request. Never amend unrelated commits.
 - Review `git status --short --untracked-files=all`, `git diff --cached`, `git diff` and any untracked files. Propose one commit message covering the pending work when handing off uncommitted changes.
 - Use a concise imperative title. Use a blank line before optional bullets, group related changes and omit prefixes, emojis, trailing periods and attribution.
 
