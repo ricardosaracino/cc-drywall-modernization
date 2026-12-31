@@ -24,7 +24,7 @@
 
 ### Technical Changes
 
-- Clarify Git permissions, track [handoff status](handoffs/README.md) and extend [continuous integration](.github/workflows/verify.yml) for documentation alongside the website checks.
+- Clarify Git permissions and track each handoff in the [status index](handoffs/README.md).
 - Align README navigation and privacy formatting. Add [agent instructions](AGENTS.md#start-here) for content, media and inquiry checks.
 - Keep the website clone small by storing photos in a separate repository. A build can use a different Git remote or a local directory.
 - Accept JPEG, PNG and WebP uploads in each project folder. Generate image names, counts, covers and sitemap entries automatically.
