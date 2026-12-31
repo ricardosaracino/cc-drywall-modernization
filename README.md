@@ -2,9 +2,11 @@
 
 Residential and commercial drywall services, a project gallery and two inquiry pages for Ottawa and the surrounding Valley.
 
-The homepage brings together all seven services, featured projects, common questions, homeowner tips, Google reviews and company information. The site builds 34 static pages and serves its own images and fonts. Visitors can browse 16 project albums, request a quote, ask about trade work or read Google reviews. The homepage follows the first design concept with C&C’s original logo, blue accents and the company’s “Done right. On time. On budget.” slogan.
+**[Run locally](#run-locally)** · [Proposal](PROPOSAL.md) · [Technology](TECH_STACK.md) · [Cloudflare Pages](#cloudflare-pages-free) · [Deployment](DEPLOYMENT.md) · [Style guide](STYLE_GUIDE.md) · [Add photos](https://github.com/ricardosaracino/cc-drywall-media#add-photos) · [Media inventory](https://github.com/ricardosaracino/cc-drywall-media/blob/main/INVENTORY.md)
 
-[Proposal](PROPOSAL.md) · [Technology](TECH_STACK.md) · [Cloudflare Pages Free](#cloudflare-pages-free) · [Deployment guide](DEPLOYMENT.md) · [Style guide](STYLE_GUIDE.md) · [Add photos](https://github.com/ricardosaracino/cc-drywall-media#add-photos) · [Media inventory](https://github.com/ricardosaracino/cc-drywall-media/blob/main/INVENTORY.md) · [Privacy](PRIVACY.md) · [Contributor instructions](AGENTS.md) · [Changes](CHANGES.md)
+[Privacy policy](PRIVACY.md) · [MIT license](LICENSE) · [Agent guide](AGENTS.md) · [Changelog](CHANGES.md)
+
+The homepage brings together all seven services, featured projects, common questions, homeowner tips, Google reviews and company information. The site builds 34 static pages and serves its own images and fonts. Visitors can browse 16 project albums, request a quote, ask about trade work or read Google reviews. The homepage follows the first design concept with C&C’s original logo, blue accents and the company’s “Done right. On time. On budget.” slogan.
 
 ![C&C Drywall homepage with the quote link](https://raw.githubusercontent.com/ricardosaracino/cc-drywall-media/main/previews/desktop.png)
 
@@ -98,6 +100,12 @@ For browser tests with the form enabled, build with a local placeholder value fo
 
 Keep service and project slugs stable. Edit the public policy in [PRIVACY.md](PRIVACY.md), using a level-two heading followed by plain prose per section. Restart the dev server after changing media, configuration or policy text.
 
-## License and media
+<a id="license-and-media"></a>
 
-The [MIT license](LICENSE) covers the software and accompanying technical documentation. C&C Drywall’s identity, logo, project media, business copy, customer reviews and third-party assets remain with their respective owners. This site has permission to use C&C’s public material. Reusers must supply their own assets or obtain permission. The first hero is an illustration generated for this design. The service photos and project galleries use C&C’s material. Inter and Anton are distributed under their SIL Open Font Licenses, copied to the published fonts directory.
+## License
+
+[MIT License](LICENSE) · Copyright © 2026 Ricardo Saracino
+
+The license covers the software and accompanying technical documentation.
+
+C&C Drywall’s identity, logo, project media, business copy, customer reviews and third-party assets remain with their respective owners. This site has permission to use C&C’s public material. Reusers must supply their own assets or obtain permission. The first hero is an illustration generated for this design. The service photos and project galleries use C&C’s material. Inter and Anton are distributed under their SIL Open Font Licenses, copied to the published fonts directory.

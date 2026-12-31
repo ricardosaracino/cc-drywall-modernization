@@ -1,4 +1,4 @@
-# C&C Drywall privacy policy
+# C&C Drywall Privacy Policy
 
 ## Information you provide
 

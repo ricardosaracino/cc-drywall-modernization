@@ -24,6 +24,7 @@
 
 ### Technical Changes
 
+- Align README navigation and privacy formatting. Add [agent instructions](AGENTS.md#start-here) for content, media and inquiry checks.
 - Keep the website clone small by storing photos in a separate repository. A build can use a different Git remote or a local directory.
 - Accept JPEG, PNG and WebP uploads in each project folder. Generate image names, counts, covers and sitemap entries automatically.
 - Prerender service and project pages with stable paths, social metadata, business data and an image sitemap.

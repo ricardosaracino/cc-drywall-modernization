@@ -1,5 +1,17 @@
 # Agent instructions for C&C Drywall
 
+## Start here
+
+[README](README.md) · [Privacy policy](PRIVACY.md) · [License](LICENSE) · [Changelog](CHANGES.md)
+
+Run `git status --short` and review the relevant diff before editing. Preserve unrelated changes.
+
+| Task              | Where to start                                                                                                                                                                                             |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Content and pages | Edit [site content](src/content.json) and follow the [style guide](STYLE_GUIDE.md). [Preparation](scripts/prepare.mjs) generates the page data, including privacy sections.                                |
+| Photos and forms  | Check [media configuration](media/source.json) and [album processing](scripts/media.mjs) for galleries. For inquiries, compare [form logic](src/inquiry.ts) with the [deployment settings](DEPLOYMENT.md). |
+| Verification      | See [verify changes](README.md#verify-changes). For site changes run `npm run check` and `npm run test:e2e`. Check mobile and desktop views and the prepared email flow.                                   |
+
 Adapted from [Snap Copy Web](https://github.com/ricardosaracino/snap-copy-web/blob/main/AGENTS.md).
 These instructions apply throughout this repository.
 
@@ -47,7 +59,7 @@ In the final response, briefly report which checks passed, failed, or could not 
 - Keep Tailwind utilities in the templates and shared design tokens in the global stylesheet. Follow [the style guide](STYLE_GUIDE.md). Use complete utility names. Avoid duplicating equivalent CSS and component variants.
 - Reuse the same form controls, submission flow, validation messages, loading feedback and error handling in quote and trade inquiries.
 
-## UI Consistency
+## UI consistency
 
 - Follow the existing design system and visual conventions.
 - Reference similar screens and components before implementing changes.
@@ -96,6 +108,12 @@ In the final response, briefly report which checks passed, failed, or could not 
 - Use `npm ci` then `npm run check` for the release checks. Verify that a local `MEDIA_SOURCE` works when offline. Add Vitest cases for validation and failure paths, configuration tests for route and media changes and Playwright tests for user interactions.
 - After UI changes, run `npm run test:e2e` on the production build. Verify small and large screens, focus and keyboard operation, reduced motion, missing configuration and retries. Mock external submissions. Never send real mail during development.
 - Verify changes to documentation with `npm run format:check`. Do not weaken checks to resolve a failure. Report tests and outstanding limitations.
+
+## Documentation and handoff
+
+- Keep the README introduction and navigation above the detailed sections. Preserve section anchors, examples and third-party notices. Keep each published privacy section to a level-two heading and plain prose.
+- Check relative links, heading targets and the final diff. Keep policy wording and licensing terms intact during layout changes.
+- Summarize the change, checks run, remaining risks and next step if work is unfinished. State which media source and inquiry mode were exercised.
 
 ## Commit messages
 
